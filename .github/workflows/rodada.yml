@@ -97,7 +97,8 @@ jobs:
           TZ: America/Sao_Paulo
         run: |
           python 146_pacote_rodada.py --instalar > /dev/null 2>&1
-          if python 144_rodada.py "$GITHUB_WORKSPACE/pub/site/dados/agora.json" > /dev/null 2>&1; then
+          # limite de 9 min: se algo travar, o job termina com "rodada falhou" em vez de ser cancelado aos 12 min
+          if timeout 540 python 144_rodada.py "$GITHUB_WORKSPACE/pub/site/dados/agora.json" > /dev/null 2>&1; then
             echo "rodada ok"
           else
             echo "rodada falhou (o site continua com a rodada anterior)"; exit 1
