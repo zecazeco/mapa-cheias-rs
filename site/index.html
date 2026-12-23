@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1622">
+<title>Cheias RS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/maplibre-gl.css?v=e6e97fa50c">
+<style>
+/* Mobile first (360–430 px). Telas largas: o painel vira uma caixa no canto e aparece o minimapa.
+   Mapa sobre MapLibre (09/12/2026): imagem de satélite em blocos que trocam com o zoom, como um mapa comum. */
+:root{--fundo:#0b1622;--painel:rgba(14,26,40,.98);--borda:#2a4158;--texto:#e7edf3;--suave:#9fb2c4;--ouro:#d8b25a;
+  --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--fundo);color:var(--texto);font:14px/1.35 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit}
+#mapa{position:fixed;inset:0;background:var(--fundo)}
+#rot{position:fixed;inset:0;pointer-events:none;z-index:2}
+.topo{position:fixed;top:0;left:0;right:0;padding:calc(6px + var(--st)) 10px 6px;z-index:5;background:linear-gradient(#0a1520f2,#0a152000);pointer-events:none}
+.topo>*{pointer-events:auto}
+.l1{display:flex;align-items:center;gap:8px;min-height:40px;pointer-events:none}
+.l1>*{pointer-events:auto}
+.marca{font:700 18px Cinzel,serif;letter-spacing:.05em;color:var(--ouro);white-space:nowrap;display:flex;align-items:center;gap:7px}
+.marca .selo{width:26px;height:26px;border:1.5px solid var(--ouro);border-radius:50%;display:grid;place-items:center;font-size:11px}
+.esp{flex:1}
+/* busca por cidade (10/12) */
+.busca{position:relative;flex:1;max-width:300px;margin-right:56px;min-width:0}
+.busca input{width:100%;height:38px;border-radius:19px;border:1px solid var(--borda);background:rgba(14,26,40,.95);color:var(--texto);
+  padding:0 12px 0 34px;font:14px Inter,system-ui,sans-serif;outline:none;-webkit-appearance:none}
+.busca input:focus{border-color:var(--ouro)}
+.busca::before{content:"";position:absolute;left:13px;top:12px;width:9px;height:9px;border:2px solid var(--suave);border-radius:50%;pointer-events:none}
+.busca::after{content:"";position:absolute;left:24px;top:24px;width:6px;height:2px;background:var(--suave);transform:rotate(45deg);pointer-events:none}
+.sugest{position:absolute;top:42px;left:0;right:0;background:var(--painel);border:1px solid var(--borda);border-radius:12px;overflow:hidden;display:none;z-index:9}
+.sugest button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:10px 12px;border:0;border-top:1px solid #1f3346;background:none;font-size:14px;cursor:pointer}
+.sugest button:first-child{border-top:0}
+.sugest button.ativo,.sugest button:hover{background:#1d3347}
+.sugest small{color:var(--suave);font-size:11px;white-space:nowrap}
+@media (max-width:899px){.buscando .marca{display:none}.marca{font-size:16px}.marca .selo{display:none}}
+.buscando .teste{display:none}
+.teste select{flex:1;min-width:0;background:#0f1e2d;color:var(--texto);border:1px solid var(--borda);border-radius:6px;font-size:11px;padding:2px}
+.momento{margin-top:6px;padding:5px 10px;border-radius:10px;background:#16283a;color:#c9d6e2;font-size:12.5px}
+.momento.sim{background:#5b2a86;color:#fff;font-weight:600;letter-spacing:.01em}
+.parado{display:none;margin-top:6px;padding:7px 10px;border-radius:10px;background:#5a3d0c;color:#ffe2a8;font-size:13px}
+.folha{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--painel);border-top:1px solid var(--borda);border-radius:16px 16px 0 0;
+  padding:8px 8px calc(8px + var(--sb));max-height:58vh;display:flex;flex-direction:column}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:none}
+.stat{background:#0f1e2d;border:1px solid #1f3346;border-radius:8px;padding:4px 6px;min-width:0}
+.stat b{display:block;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:9.5px;color:var(--suave);line-height:1.15}
+.corpo{overflow:auto;margin-top:6px;flex:1;min-height:0}
+.legenda{font-size:12px;color:var(--suave)}
+.legenda .itens{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:11px}
+.legenda .itens b{color:var(--texto);font-weight:600}
+.legenda .itens span{color:var(--suave)}
+.legenda .itens i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.atrib{position:fixed;left:8px;z-index:5;font-size:9.5px;color:#d6dee6;text-shadow:0 0 3px #000,0 0 2px #000;pointer-events:none}
+.dica{position:fixed;pointer-events:none;z-index:7;background:#0b1622f5;border:1px solid var(--borda);border-radius:8px;padding:7px 9px;font-size:12px;display:none}
+#mini{display:none}
+.zoom{position:fixed;right:10px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--borda);background:var(--painel);font-size:20px;cursor:pointer}
+.maplibregl-canvas{outline:none}
+.medir{position:fixed;top:calc(50px + var(--st));left:50%;transform:translateX(-50%);z-index:8;background:#000c;color:#cfe;font:11px/1.4 ui-monospace,monospace;padding:5px 8px;border-radius:6px;pointer-events:none;max-width:96vw}
+@media (min-width:900px){
+  .folha{left:auto;right:16px;top:auto;bottom:16px;width:440px;max-height:none;border:1px solid var(--borda);border-radius:14px}
+  #mini{display:block;position:fixed;left:16px;bottom:16px;width:170px;height:160px;background:var(--painel);border:1px solid var(--borda);border-radius:10px;z-index:5}
+  .zoom{right:16px}
+}
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+<canvas id="rot"></canvas>
+<div class="topo">
+  <div class="l1"><div class="marca"><div class="selo">RS</div>Cheias RS</div><div class="busca"><input id="busca" type="search" placeholder="Buscar cidade" autocomplete="off" enterkeyhint="search" aria-label="Buscar cidade"><div class="sugest" id="sugest"></div></div></div>
+  <div class="momento" id="momento"></div>
+  <div class="parado" id="parado"></div>
+</div>
+<div class="zoom" id="zoomb"><button id="zMais" aria-label="Aproximar">+</button><button id="zMenos" aria-label="Afastar">−</button><button id="zTudo" aria-label="Estado inteiro">⤢</button></div>
+<div class="folha" id="folha">
+  <div class="stats" id="stats"></div>
+  <div class="corpo" id="corpo"></div>
+</div>
+<canvas id="mini"></canvas>
+<div class="dica" id="dica"></div>
+<div class="atrib" id="atrib"></div>
+<script>performance.mark('lib0')</script>
+<script src="lib/maplibre-gl.js?v=8d00c7860a"></script>
+<script>performance.mark('lib1')</script>
+<script src="js/ajuda.js?v=d9935b02a6"></script>
+<script>
+Promise.all([fetch('dados/mapa.json?v=6efac0bd50').then(r => r.json()), fetch('dados/agora.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json())])
+  .then(([d, a]) => { window.__D = d; window.__A = a; const s = document.createElement('script'); s.src = 'js/mapa.js?v=8263c730a0'; document.body.appendChild(s); });
+</script>
+</body>
+</html>
