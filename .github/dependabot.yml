@@ -1,7 +1,0 @@
-# Avisa (por pull request) quando sai versão nova das ações do fluxo, já com o SHA novo. Juntar só depois de ler.
-version: 2
-updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: monthly
