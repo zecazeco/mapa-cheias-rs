@@ -1,11 +1,126 @@
 # Mapa de cheias do RS
 
-Mapa da água nos rios Taquari, Caí, Sinos, Gravataí, no Delta do Jacuí e no Guaíba, atualizado a cada 15 minutos com
-as réguas da ANA e da Defesa Civil.
+### ➜ Abrir o mapa: **https://zecazeco.github.io/mapa-cheias-rs/**
 
-**Não é alerta oficial.** Em caso de cheia, siga a Defesa Civil.
+Mapa da água nos rios **Taquari, Caí, Sinos e Gravataí, no Delta do Jacuí e no Guaíba**, refeito a cada 15 minutos com o
+nível medido nas réguas dos rios. Mostra onde o rio está agora, onde a água já saiu do leito e até onde ela pode chegar
+dentro da margem de erro.
+
+> **Não é alerta oficial.** Avisos e ordens de saída vêm da Defesa Civil. Em emergência, ligue **199**.
+> O mapa é uma estimativa feita por computador a partir de medições; pode errar, e a margem de erro aparece no próprio mapa.
+
+---
+
+## O projeto
+
+O objetivo é mostrar **em tempo real a mancha de cheia crescendo**, alimentada pelos dados que estão chegando, e
+principalmente o **momento em que a água sai da calha** e a sequência de lugares que alagam. A ideia nasceu depois das
+cheias de 2023 e 2024 no Rio Grande do Sul.
+
+A regra do projeto é que o modelo represente o **rio físico**: cada número tem origem medida (réguas, satélite, relevo)
+ou da literatura, e nada é ajustado só para "fechar" com uma cheia conhecida. Onde o método erra, o erro medido vira a
+**margem de erro** mostrada no mapa, em vez de ser escondido.
+
+## Como ler o mapa
+
+**De longe**, o estado aparece dividido em áreas de ~36 km² (hexágonos):
+
+| Cor | Significado |
+|---|---|
+| Azul claro (**Normal**) | rio no leito: menos de 1 hectare com água além do leito |
+| Vermelho (**Alagado**) | água fora do leito |
+| Hachurado (**Sem leitura recente**) | há régua no rio, mas ela e as vizinhas que a substituem estão sem dado há mais de 3 h |
+| Cinza escuro (**Sem dado**) | nenhum rio com régua passa por ali; o modelo não calcula |
+
+**De perto**, a água aparece pintada em quadradinhos de 60 m:
+
+| Cor | Significado |
+|---|---|
+| Azul (**Rio**) | água dentro do leito (até a cheia que acontece quase todo ano) |
+| Vermelho (**Alagado**) | tem água mesmo no ponto mais baixo da margem de erro |
+| Amarelo (**Incerteza**) | pode alagar ou não: só alaga no ponto mais alto da margem de erro |
+
+**Réguas:** a etiqueta mostra a leitura em metros. "≈" quer dizer que a régua parou e o nível foi estimado pelas
+vizinhas; "há 2 h" é a idade da leitura; ⚠ marca uma leitura que pede conferência (salto que o rio não faz, valor parado
+há horas com o rio alto, nível fora de tudo o que a régua já mediu). A cor da etiqueta compara o nível com as **cotas
+oficiais** da régua: verde abaixo da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não
+há cota oficial.
+
+No topo fica a hora dos dados. Se o mapa parar de atualizar, uma faixa avisa desde quando.
+
+## Como é calculado
+
+A cada 15 minutos:
+
+1. **Leitura das réguas.** Cerca de 30 réguas da ANA e da Defesa Civil do RS, lidas na telemetria da ANA (dado a cada
+   15 min). Cada leitura vira **metros acima do nível do mar** (referencial oficial de Imbituba) com o zero nivelado
+   oficial de cada régua (SGB/ANA). As réguas da Defesa Civil no Delta e no Guaíba ainda não têm zero oficial: o zero
+   foi estimado pelo satélite SWOT e é provisório (±0,1 m).
+2. **Conferência automática.** Saltos impossíveis, sensor travado e valores fora de tudo o que a régua já mediu ganham
+   a marca ⚠.
+3. **Régua parada.** O nível é estimado pela régua vizinha (relação entre as duas, testada em cheias que o cálculo não
+   tinha visto). A etiqueta mostra "≈" e a margem de erro cresce.
+4. **Nível entre as réguas.** Entre duas réguas, o nível é a reta entre elas mais a forma da linha d'água medida por
+   satélite: altimetria da superfície da água do **SWOT** (NASA/CNES), laser do **ICESat-2** (NASA) e o perfil do rio no
+   relevo. Cada fonte entra com peso pelo seu erro, medido tirando uma régua de cada vez e tentando adivinhá-la. A linha
+   dos rios vem do OpenStreetMap, conferida com imagens do Sentinel-2.
+5. **Mancha.** O relevo (FABDEM, 30 m) foi preparado uma vez: para cada quadradinho de 60 m, a altura que a água
+   precisa subir para chegar até ele **pelo caminho do rio** (uma baixada isolada atrás de um morro não enche só porque
+   está baixa). O "rio de sempre" é a água permanente do ESA WorldCover ligada à linha do rio. Na rodada, alaga o
+   quadradinho onde o nível do rio passa dessa altura.
+6. **Leito.** O leito é a **cheia de todo ano**: o nível que cada régua atinge em 2 de cada 3 anos, calculado na série
+   histórica da ANA (várias réguas têm mais de 70 anos de dados). Água que sobe dentro dele é rio, não
+   cheia.
+7. **Diques e afluentes.** Áreas protegidas por diques (pôlderes) ficam secas enquanto o rio não passa do nível em que
+   elas alagaram em 2024; se alagam, continuam alagadas. Nos afluentes, a água do rio principal entra pelo vale até o
+   nível do rio (remanso).
+8. **Margem de erro.** A mancha é calculada três vezes: com o nível estimado, com o nível menos a margem e com o nível
+   mais a margem. O que alaga até no nível mais baixo é **Alagado**; o que só alaga no mais alto é **Incerteza**.
+
+## Margem de erro e validação
+
+A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme a idade da leitura e a velocidade da
+subida; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido nas cheias**:
+Taquari ±1,7 m, Caí ±1,7 a 2,2 m, Delta do Jacuí e Guaíba ±0,5 m. No Sinos acima de Campo Bom não há régua no meio
+para medir; usa-se a maior margem medida (±2,2 m).
+
+Conferências feitas:
+- **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 72% das marcas
+  ficaram dentro da margem.
+- **Teste às cegas na cheia de setembro de 2026**, com o método congelado antes: a margem cobriu o erro em 86% das horas
+  no Taquari, 90% no baixo Caí, 98% no Caí alto e 97% no Delta; o erro no pico ficou dentro de ±1 m em 9 de 12 réguas.
+
+## Limitações
+
+- O satélite e o relevo não veem a **calha debaixo d'água** nem a parte da várzea que escoa: entre réguas distantes o
+  erro na cheia pode passar de 1,5 m. Por isso a faixa amarela.
+- Pontos fracos conhecidos: o lago da barragem de Bom Retiro do Sul (o lago some quando a cheia afoga a barragem) e
+  Montenegro (zero da régua em conferência).
+- O relevo de 30 m não vê diques pequenos, bueiros e valas; a água pode aparecer onde não chega, ou o contrário.
+- Só a cheia dos rios: alagamento por chuva forte na cidade, falta de drenagem ou enxurrada em arroio não entram.
+- Só onde há régua: rios sem régua, ou com todas as réguas paradas, ficam sem cálculo.
+
+## Fontes de dados
+
+| Dado | Fonte |
+|---|---|
+| Nível das réguas (tempo real e séries históricas) | ANA: telemetria e HidroWeb |
+| Réguas da Defesa Civil | Defesa Civil do RS (pela telemetria da ANA) |
+| Zeros das réguas, cotas de atenção, alerta e inundação, marcas de 2024 | SGB (Serviço Geológico do Brasil) e Governo do RS |
+| Relevo | FABDEM (Universidade de Bristol / Fathom, CC BY-NC-SA 4.0) e Copernicus DEM |
+| Água permanente e áreas urbanas | ESA WorldCover 2021 (CC BY 4.0) |
+| Linha d'água por satélite | SWOT (NASA/CNES, PO.DAAC) e ICESat-2 (NASA/NSIDC) |
+| Imagens para conferência | Sentinel-1 e Sentinel-2 (Copernicus) e Landsat (USGS/NASA) |
+| Linha dos rios | © colaboradores do OpenStreetMap (ODbL) |
+| Cheias de 2023 e 2024, modelo MGB | Pacote UFRGS/IPH (Paiva et al., 2025, Zenodo 16929471, CC BY) |
+| Municípios e população | IBGE (Censo 2022) |
+| Áreas do mapa | grade hexagonal H3 |
+| Imagem de fundo | Esri World Imagery e NASA GIBS (Blue Marble) |
+
+## Como o site é atualizado
 
 - `site/`: o site estático (MapLibre GL), publicado no GitHub Pages. Fontes Inter e Cinzel em `site/fontes/` (licença
-  SIL OFL 1.1, `site/fontes/OFL.txt`).
-- `.github/workflows/rodada.yml`: calcula a rodada e publica o site com o resultado (`dados/agora.json`). Disparado a
-  cada 15 min por um agendador externo pela API do GitHub; o agendamento do próprio GitHub fica de reserva.
+  SIL OFL 1.1).
+- `.github/workflows/rodada.yml`: a cada 15 minutos um agendador externo dispara o fluxo pela API do GitHub (o
+  agendamento do próprio GitHub fica de reserva). O fluxo busca o código do cálculo (repositório privado), lê as réguas,
+  calcula a rodada (~1 min), grava `site/dados/agora.json` e publica o site.

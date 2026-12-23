@@ -11,6 +11,7 @@
 #ajuda h2{font-size:18px;margin:0 40px 6px 0}
 #ajuda h3{font-size:15px;margin:16px 0 4px}
 #ajuda p{margin:4px 0}
+#ajuda a{color:#1d5fa8}
 #ajuda .fx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:#eef1f4;border-radius:50%;font-size:16px;cursor:pointer}
 #ajuda .it{display:flex;gap:8px;align-items:flex-start;margin:5px 0}
 #ajuda .it i{flex:none;width:18px;height:13px;border-radius:3px;margin-top:3px;border:1px solid rgba(0,0,0,.1)}
@@ -21,45 +22,53 @@
   const html = `<div class="cx" role="dialog" aria-label="Sobre">
 <button class="fx" aria-label="Fechar">✕</button>
 <h2>Sobre este mapa</h2>
-<p>Mostra onde o rio está <b>agora</b> e até onde a água chega, a partir das réguas dos rios (nível medido a cada 15 minutos).
+<p>Mostra onde o rio está <b>agora</b>, onde a água já saiu do leito e até onde ela pode chegar, nos rios Taquari, Caí,
+Sinos e Gravataí, no Delta do Jacuí e no Guaíba. É refeito a cada 15 minutos com o nível medido nas réguas dos rios.
 É uma estimativa feita por computador.</p>
 <div class="av"><b>Não é alerta oficial.</b> Avisos e ordens de saída vêm da Defesa Civil. Em emergência ligue <b>199</b>.</div>
 
-<h3>O que querem dizer as cores</h3>
-<p>O estado é dividido em áreas de ~36 km² (hexágonos). A cor diz <b>quão funda</b> fica a água <b>além do leito do rio</b>
-(hoje o leito é o rio baixo, com os lagos e os banhados de sempre). A regra é a mesma nas áreas grandes e nas menores.</p>
-${it('linear-gradient(90deg,#3f7a3a,#d8c072)', '<b>Normal</b>: menos de 1 hectare com água além do leito.')}
-${it('#e8c547', '<b>Água rasa</b>: até 0,5 m de fundo.')}
-${it('#f08a3c', '<b>Água perigosa</b>: de 0,5 a 1,5 m. Com meio metro, a água já derruba uma pessoa e arrasta um carro.')}
-${it('#d63a2f', '<b>Água funda</b>: mais de 1,5 m, acima da cintura de um adulto.')}
+<h3>De longe: áreas de ~36 km²</h3>
+${it('#8fd0ff', '<b>Normal</b>: rio no leito, menos de 1 hectare com água além do leito.')}
+${it('#d63a2f', '<b>Alagado</b>: água fora do leito.')}
+${it('repeating-linear-gradient(135deg,#8a97a4 0 2px,#4a5866 2px 5px)', '<b>Sem leitura recente</b>: há régua no rio, mas ela e as vizinhas que a substituem estão sem dado há mais de 3 h; a cor de antes já não vale.')}
 ${it('#3a4652', '<b>Sem dado</b>: nenhum rio com régua passa por ali.')}
-${it('repeating-linear-gradient(135deg,#8a97a4 0 2px,#4a5866 2px 5px)', '<b>Sem leitura recente</b>: há régua no rio, mas ela (e as vizinhas que a substituem) não manda dado há mais de 3 h; a cor de antes já não vale.')}
-<p>Quando uma régua para, o nível é estimado pelas vizinhas e a área continua com cor; a etiqueta da régua mostra "≈". Se a leitura tem mais de meia hora, a etiqueta diz a idade ("há 2 h"). O símbolo ⚠ marca uma leitura que pede conferência: salto que o rio não faz, valor parado há horas com o rio alto, nível fora de tudo o que a régua já mediu, ou um perfil do rio que sobe rio abaixo. A leitura marcada não é apagada. No topo fica sempre a data dos dados; se o mapa parar de atualizar, a faixa avisa desde quando.</p>
-<p>A cor da etiqueta da régua compara o nível com as <b>cotas oficiais</b> daquela régua (SGB e Estado): verde abaixo da
-atenção, amarelo na atenção, laranja no alerta, vermelho na inundação; cinza claro onde não achamos cota oficial.</p>
-<p>As caixas mostram sempre o estado inteiro: as réguas lendo, com leitura de até 3 h, quantas áreas grandes estão com água
-e com água perigosa (meio metro ou mais), e a área alagada além do leito em km² (1 km² = 100 hectares, uns 140 campos de futebol).
-Essas cores são calculadas pelo modelo; não são os avisos da Defesa Civil.</p>
+<p>Tocar numa área aproxima o mapa naquele ponto. A busca leva direto à cidade.</p>
 
-<h3>Áreas menores (ao aproximar)</h3>
-<p>Ao aproximar o mapa, as áreas grandes se dividem em áreas menores, de ~0,7 km² (uns 900 m de um lado ao outro), com as mesmas cores
-e a mesma regra; ao afastar, voltam as grandes. De longe, tocar numa área com dado aproxima naquele ponto, uma vez, direto às áreas menores; de perto o toque não aproxima mais (use os dedos ou os botões + e −). Longe dos rios com régua, onde não há dado,
-fica só um cinza contínuo. A busca leva direto à cidade. Onde já existe a vista de perto, tocar na área menor abre essa vista.</p>
+<h3>De perto: a água em quadradinhos de 60 m</h3>
+${it('#4d9be0', '<b>Rio</b>: água dentro do leito (até a cheia que acontece quase todo ano).')}
+${it('#d63a2f', '<b>Alagado</b>: tem água mesmo no ponto mais baixo da margem de erro.')}
+${it('#e8c547', '<b>Incerteza</b>: pode alagar ou não; só alaga no ponto mais alto da margem de erro.')}
+<p>O <b>leito</b> é a cheia de todo ano: o nível que cada régua atinge em 2 de cada 3 anos, tirado da série histórica da
+ANA. Água que sobe dentro dele é rio, não cheia.</p>
 
-<h3>Vista de perto (3D)</h3>
-<p>Relevo simplificado, com as alturas aumentadas 1,5 vez para ler melhor. Azul forte: o rio de sempre, à vista também na cheia. A água da cheia é a mesma mancha do mapa, do azul claro (rasa) ao azul médio (3 m ou mais), com uma linha escura na beira; na parede de um prédio, o azul mostra até onde a água sobe. Âmbar: a faixa que pode alagar pela margem de erro. Cinza: fora do cálculo do modelo.
-Os prédios têm altura genérica. Serve para ter uma ideia do lugar, não para medir.</p>
+<h3>Réguas</h3>
+<p>A etiqueta mostra a leitura em metros. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>há 2 h</b>:
+a idade da leitura. <b>⚠</b>: leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio
+alto, nível fora de tudo o que a régua já mediu). A cor compara o nível com as <b>cotas oficiais</b> da régua: verde abaixo
+da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não há cota oficial.</p>
+<p>As caixas do painel contam as réguas lendo, as áreas com o rio normal e alagadas, e a área alagada além do leito
+(1 km² = 100 hectares). No topo fica a hora dos dados; se o mapa parar de atualizar, uma faixa avisa desde quando.</p>
+
+<h3>Como é calculado</h3>
+<p>Cada leitura vira metros acima do nível do mar (referencial oficial de Imbituba) com o zero oficial da régua. Entre
+duas réguas, o nível é a reta entre elas mais a forma da linha d'água medida por satélite (SWOT e ICESat-2) e pelo relevo.
+Um quadradinho alaga quando esse nível passa da altura que a água precisa subir para chegar até ele <b>pelo caminho do
+rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do nível em que alagaram em 2024; nos afluentes, a
+água do rio principal entra pelo vale.</p>
 
 <h3>Margem de erro (±)</h3>
-<p>O nível em cada lugar é estimado a partir das réguas. Com a régua lendo agora, a margem é de <b>±0,3 m</b> (provisória); com uma leitura de algumas horas e o rio subindo, ela cresce com a idade da leitura e a velocidade da subida.
-Se a régua parou, o nível é <b>estimado</b> pelas réguas vizinhas e pela vazão rio acima, com margem de <b>±0,6 m</b> (o pior erro num teste com cheias que o modelo não viu).</p>
-${it('#fff4e0', '<b>estimado</b>: a régua daquele ponto não está lendo agora.')}
-<p>Os níveis estão em metros acima do nível do mar (referencial oficial de Imbituba), não na leitura da régua.</p>
+<p>O nível entre as réguas tem erro, medido nas cheias tirando uma régua de cada vez: Taquari ±1,7 m, Caí ±1,7 a 2,2 m,
+Delta e Guaíba ±0,5 m. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo, mais
+ainda quando estimada. A mancha é feita com o nível menos e mais a margem: daí o vermelho e o amarelo. No teste às cegas
+da cheia de setembro de 2026, a margem cobriu o erro em 86 a 98% das horas.</p>
+<p>O mapa não vê a calha debaixo d'água, diques pequenos, bueiros nem a chuva que alaga a cidade: só a cheia dos rios,
+e só onde há régua.</p>
 
 <h3>De onde vêm os dados</h3>
-<p>Réguas: ANA (telemetria) e Defesa Civil; zeros das réguas: SGB/ANA. Relevo: FABDEM e Copernicus DEM.
-Uso do solo e cidades: ESA WorldCover 2021. Prédios: Overture Maps. Rios: MGB/UFRGS. Áreas: grade H3.</p>
-<p>"Agora" é a última leitura recebida; a hora aparece no topo.</p>
+<p>Réguas: ANA (telemetria e séries históricas) e Defesa Civil do RS. Zeros e cotas das réguas: SGB e Governo do RS.
+Relevo: FABDEM e Copernicus DEM. Água permanente e cidades: ESA WorldCover. Satélites: SWOT, ICESat-2, Sentinel e Landsat.
+Rios: © colaboradores do OpenStreetMap. Cheias de 2023 e 2024: UFRGS/IPH. Municípios: IBGE. Imagem de fundo: Esri e NASA.</p>
+<p>Mais detalhes no <a href="https://github.com/zecazeco/mapa-cheias-rs#readme" target="_blank" rel="noopener">repositório do mapa</a>.</p>
 <button class="hist" id="ajudaHist">histórico: cheia de maio/2024</button>
 </div>`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
