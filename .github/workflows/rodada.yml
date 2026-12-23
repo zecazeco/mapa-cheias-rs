@@ -5,6 +5,7 @@ name: rodada
 on:
   schedule:
     - cron: "*/15 * * * *"
+    - cron: "7 3 * * *"      # uma vez por dia (00:07 em Brasília): renova o agendamento
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -24,6 +25,17 @@ jobs:
         env:
           T: ${{ secrets.MODELO_TOKEN }}
         run: echo "pronto=$([ -n "$T" ] && echo sim || echo nao)" >> "$GITHUB_OUTPUT"
+  # o GitHub desliga os agendamentos de repositório público sem commit há 60 dias; reativar o fluxo pela API zera
+  # essa contagem (o mesmo método do keepalive-workflow), uma vez por dia, sem commit falso
+  manter-ligado:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '7 3 * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/rodada.yml/enable" && echo "agendamento renovado"
   rodada:
     needs: conferir
     if: needs.conferir.outputs.pronto == 'sim'
