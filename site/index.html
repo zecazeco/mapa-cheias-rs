@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
 <script src="js/ajuda.js?v=d9935b02a6"></script>
 <script>
 Promise.all([fetch('dados/mapa.json?v=6efac0bd50').then(r => r.json()), fetch('dados/agora.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json())])
-  .then(([d, a]) => { window.__D = d; window.__A = a; const s = document.createElement('script'); s.src = 'js/mapa.js?v=8263c730a0'; document.body.appendChild(s); });
+  .then(([d, a]) => { window.__D = d; window.__A = a; const s = document.createElement('script'); s.src = 'js/mapa.js?v=99580f04d2'; document.body.appendChild(s); });
 </script>
 </body>
 </html>

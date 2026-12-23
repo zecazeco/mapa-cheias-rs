@@ -301,7 +301,7 @@ addEventListener('resize', redimensionar);
   const dt = calc ? `${calc.slice(8, 10)}/${calc.slice(5, 7)}/${calc.slice(0, 4)} ${calc.slice(11, 16)}` : '?';
   if (D.teste) { e.classList.add('sim'); e.textContent = `SIMULAÇÃO · cheia de maio/2024 · dados de ${dt}, não é agora`; }
   else e.textContent = `Dados de ${dt}`; }
-{ const calc = D.calculado || D.ref, velho = !D.teste && calc && Date.now() - Date.parse(calc.replace(' ', 'T')) > 30 * 60e3;
+{ const calc = D.calculado || D.ref, velho = !D.teste && calc && Date.now() - Date.parse(calc.replace(' ', 'T') + '-03:00') > 30 * 60e3;
   if ((velho || Q.get('parado')) && calc) { const e = document.getElementById('parado'); e.style.display = 'block';
     e.textContent = `Mapa sem atualizar desde ${calc.slice(8, 10)}/${calc.slice(5, 7)} ${calc.slice(11, 16)}`; } }
 const legendaPerto = () => `<div class="legenda"><div class="itens" style="grid-template-columns:1fr">${PERTO.map(([c, n, d]) => `<div><i style="background:${c}"></i><b>${n}</b> <span>${d}</span></div>`).join('')}</div></div>`;
