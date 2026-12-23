@@ -14,7 +14,19 @@ concurrency:
   group: rodada
   cancel-in-progress: false
 jobs:
+  # enquanto o segredo MODELO_TOKEN não existir, a rodada não começa (sem falha a cada 15 min)
+  conferir:
+    runs-on: ubuntu-latest
+    outputs:
+      pronto: ${{ steps.c.outputs.pronto }}
+    steps:
+      - id: c
+        env:
+          T: ${{ secrets.MODELO_TOKEN }}
+        run: echo "pronto=$([ -n "$T" ] && echo sim || echo nao)" >> "$GITHUB_OUTPUT"
   rodada:
+    needs: conferir
+    if: needs.conferir.outputs.pronto == 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     environment:
