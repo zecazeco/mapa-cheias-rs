@@ -41,6 +41,7 @@ jobs:
           repository: zecazeco/analise-cheias
           ref: main
           token: ${{ secrets.MODELO_TOKEN }}
+          persist-credentials: false   # o token não fica gravado na cópia
           path: modelo
           sparse-checkout: |
             src
