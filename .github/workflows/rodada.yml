@@ -4,7 +4,7 @@
 name: rodada
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "4,19,34,49 * * * *"   # fora dos minutos 0/15/30/45, que o GitHub atrasa ou descarta nos horários cheios
     - cron: "7 3 * * *"      # uma vez por dia (00:07 em Brasília): renova o agendamento
   workflow_dispatch: {}
 permissions:
