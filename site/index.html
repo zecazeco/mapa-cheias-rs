@@ -89,7 +89,7 @@ button{font:inherit;color:inherit}
 <script>performance.mark('lib0')</script>
 <script src="lib/maplibre-gl.js?v=8d00c7860a"></script>
 <script>performance.mark('lib1')</script>
-<script src="js/ajuda.js?v=1b6cb866ab"></script>
+<script src="js/ajuda.js?v=9934695397"></script>
 <script>
 Promise.all([fetch('dados/mapa.json?v=6efac0bd50').then(r => r.json()), fetch('dados/agora.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json())])
   .then(([d, a]) => { window.__D = d; window.__A = a; const s = document.createElement('script'); s.src = 'js/mapa.js?v=99580f04d2'; document.body.appendChild(s); });

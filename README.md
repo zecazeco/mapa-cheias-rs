@@ -62,8 +62,9 @@ A cada 15 minutos:
    tinha visto). A etiqueta mostra "≈" e a margem de erro cresce.
 4. **Nível entre as réguas.** Entre duas réguas, o nível é a reta entre elas mais a forma da linha d'água medida por
    satélite: altimetria da superfície da água do **SWOT** (NASA/CNES), laser do **ICESat-2** (NASA) e o perfil do rio no
-   relevo. Cada fonte entra com peso pelo seu erro, medido tirando uma régua de cada vez e tentando adivinhá-la. A linha
-   dos rios vem do OpenStreetMap, conferida com imagens do Sentinel-2.
+   relevo. Cada fonte entra com peso pelo seu erro, medido tirando uma régua de cada vez e tentando adivinhá-la. Nas
+   barragens de Bom Retiro do Sul e de Amarópolis a linha d'água tem um degrau: cada lado usa só as medidas daquele
+   lado. A linha dos rios vem do OpenStreetMap, conferida com imagens do Sentinel-2.
 5. **Mancha.** O relevo (FABDEM, 30 m) foi preparado uma vez: para cada quadradinho de 60 m, a altura que a água
    precisa subir para chegar até ele **pelo caminho do rio** (uma baixada isolada atrás de um morro não enche só porque
    está baixa). O "rio de sempre" é a água permanente do ESA WorldCover ligada à linha do rio. Na rodada, alaga o
@@ -80,9 +81,11 @@ A cada 15 minutos:
 ## Margem de erro e validação
 
 A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme a idade da leitura e a velocidade da
-subida; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido nas cheias**:
-Taquari ±1,7 m, Caí ±1,7 a 2,2 m, Delta do Jacuí e Guaíba ±0,5 m. No Sinos acima de Campo Bom não há régua no meio
-para medir; usa-se a maior margem medida (±2,2 m).
+subida; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido tirando uma régua
+de cada vez**. Na cheia: Taquari ±1,7 m, Caí acima de Barca ±1,7 m, baixo Caí ±2,2 m, Delta do Jacuí e Guaíba ±0,5 m.
+No Caí acima de Barca e no Delta a margem também foi medida com o rio baixo e médio e muda com o estado do rio: Caí
+±0,8 m (baixo) e ±0,9 m (médio); Delta ±0,8 m (baixo) e ±0,5 m (médio). Nos outros rios vale a margem de cheia em
+qualquer estado. No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida (±2,2 m).
 
 Conferências feitas:
 - **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 72% das marcas
@@ -94,8 +97,8 @@ Conferências feitas:
 
 - O satélite e o relevo não veem a **calha debaixo d'água** nem a parte da várzea que escoa: entre réguas distantes o
   erro na cheia pode passar de 1,5 m. Por isso a faixa amarela.
-- Pontos fracos conhecidos: o lago da barragem de Bom Retiro do Sul (o lago some quando a cheia afoga a barragem) e
-  Montenegro (zero da régua em conferência).
+- Pontos fracos conhecidos: o lago da barragem de Bom Retiro do Sul (perto da eclusa o nível do lago pode sair 1–2 m
+  abaixo do real; o lago some quando a cheia afoga a barragem) e Montenegro (zero da régua em conferência).
 - O relevo de 30 m não vê diques pequenos, bueiros e valas; a água pode aparecer onde não chega, ou o contrário.
 - Só a cheia dos rios: alagamento por chuva forte na cidade, falta de drenagem ou enxurrada em arroio não entram.
 - Só onde há régua: rios sem régua, ou com todas as réguas paradas, ficam sem cálculo.
