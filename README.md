@@ -55,7 +55,9 @@ A cada 15 minutos:
 1. **Leitura das réguas.** Cerca de 30 réguas da ANA e da Defesa Civil do RS, lidas na telemetria da ANA (dado a cada
    15 min). Cada leitura vira **metros acima do nível do mar** (referencial oficial de Imbituba) com o zero nivelado
    oficial de cada régua (SGB/ANA). As réguas da Defesa Civil no Delta e no Guaíba ainda não têm zero oficial: o zero
-   foi estimado pelo satélite SWOT e é provisório (±0,1 m).
+   foi estimado pelo satélite SWOT e é provisório (±0,1 m). Uma régua fora da linha do rio entra no cálculo
+   se estiver ligada a ela por água permanente (ESA WorldCover): no Guaíba, Barra do Ribeiro entra; Itapuã e Eldorado
+   do Sul não.
 2. **Conferência automática.** Saltos impossíveis, sensor travado e valores fora de tudo o que a régua já mediu ganham
    a marca ⚠.
 3. **Régua parada.** O nível é estimado pela régua vizinha (relação entre as duas, testada em cheias que o cálculo não
@@ -83,9 +85,9 @@ A cada 15 minutos:
 A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme a idade da leitura e a velocidade da
 subida; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido tirando uma régua
 de cada vez**. Na cheia: Taquari ±1,7 m, Caí acima de Barca ±1,7 m, baixo Caí ±2,2 m, Delta do Jacuí e Guaíba ±0,5 m.
-No Caí acima de Barca e no Delta a margem também foi medida com o rio baixo e médio e muda com o estado do rio: Caí
-±0,8 m (baixo) e ±0,9 m (médio); Delta ±0,8 m (baixo) e ±0,5 m (médio). Nos outros rios vale a margem de cheia em
-qualquer estado. No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida (±2,2 m).
+No Taquari, no Caí acima de Barca e no Delta a margem também foi medida com o rio baixo e médio e muda com o estado do
+rio: Taquari ±2,3 m (baixo) e ±2,1 m (médio), maior que na cheia; Caí ±0,8 m (baixo) e ±0,9 m (médio); Delta ±0,8 m
+(baixo) e ±0,5 m (médio). No baixo Caí e no Sinos vale a margem de cheia em qualquer estado. No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida (±2,2 m).
 
 Conferências feitas:
 - **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 72% das marcas
