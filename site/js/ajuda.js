@@ -58,7 +58,7 @@ rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do níve
 
 <h3>Margem de erro (±)</h3>
 <p>O nível entre as réguas tem erro, medido tirando uma régua de cada vez. Na cheia: Taquari ±1,7 m, Caí ±1,7 a 2,2 m,
-Delta e Guaíba ±0,5 m. Com o rio baixo ou médio: Taquari ±2,0 a 2,3 m, Caí acima de Barca ±0,7 a 0,8 m, Delta ±0,4 a
+Delta e Guaíba ±0,5 m. Com o rio baixo ou médio: Taquari ±1,9 a 2,1 m, Caí acima de Barca ±0,7 a 0,8 m, Delta ±0,4 a
 0,6 m; no baixo Caí e no Sinos, a de cheia. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo, mais
 ainda quando estimada. A mancha é feita com o nível menos e mais a margem: daí o vermelho e o amarelo. No teste às cegas
 da cheia de setembro de 2026, a margem cobriu o erro em 86 a 98% das horas.</p>
