@@ -92,11 +92,11 @@ A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme
 que o rio sobe ou baixa; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido tirando uma régua
 de cada vez**. Na cheia: Taquari ±1,7 m, Caí acima de Barca ±1,7 m, baixo Caí ±2,2 m, Delta do Jacuí e Guaíba ±0,5 m.
 No Taquari, no Caí acima de Barca e no Delta a margem também foi medida com o rio baixo e médio e muda com o estado do
-rio: Taquari ±0,5 m (baixo) e ±0,7 m (médio); Caí ±0,7 m (baixo) e ±0,8 m (médio); Delta ±0,6 m
+rio: Taquari ±0,4 m (baixo) e ±0,6 m (médio); Caí ±0,7 m (baixo) e ±0,8 m (médio); Delta ±0,6 m
 (baixo) e ±0,4 m (médio). No baixo Caí e no Sinos vale a margem de cheia em qualquer estado. No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida (±2,2 m).
 
 Conferências feitas:
-- **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 72% das marcas
+- **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 77% das marcas
   ficaram dentro da margem.
 - **Teste às cegas na cheia de setembro de 2026**, com o método congelado antes: a margem cobriu o erro em 86% das horas
   no Taquari, 90% no baixo Caí, 98% no Caí alto e 97% no Delta; o erro no pico ficou dentro de ±1 m em 9 de 12 réguas.
@@ -109,9 +109,11 @@ Conferências feitas:
 - Pontos fracos conhecidos: Montenegro (zero da régua em conferência; perto dela o SWOT mede água fora do rio, e
   essas medidas saem pela regra de não subir rio abaixo) e a barragem de Bom Retiro do Sul na cheia (a perda de
   ~1,4 m com a barragem afogada foi medida em só 3 passagens).
-- Encantado: desde a cheia de setembro de 2023 a régua lê ~1,1 m abaixo da água no ponto que o cálculo usa
-  (medido pelo SWOT); ela parece ter mudado de lugar, ~1 km rio abaixo. A leitura leva uma correção provisória de
-  +1,1 m (±0,4 m), que será revista, e aparece com ⚠.
+- Encantado: na cheia de setembro de 2023 a régua mudou de lugar, 1,1 km rio abaixo (posição do cadastro da ANA). O
+  cálculo usa a régua no lugar em que ela estava em cada data, com o zero oficial, sem correção no nível. No lugar novo, a
+  leitura bate com a água medida pelo SWOT (diferença mediana de 4 cm).
+- Taquari, 8 km acima de Estrela (km 59,6 a 60,6): em cheia grande o nível calculado sobe rio abaixo, o que um rio não
+  faz (até 1,3 m na reprodução de maio de 2024). Em estudo.
 - No Jacuí (São Jerônimo e Charqueadas) o cálculo só foi testado com o rio baixo e médio, de agosto a dezembro de 2026,
   quando as réguas da Defesa Civil passaram a ter dados. A margem de cheia dali vem de outras réguas do Delta.
 - O relevo de 30 m não vê diques pequenos, bueiros e valas; a água pode aparecer onde não chega, ou o contrário.
