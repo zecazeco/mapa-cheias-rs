@@ -1,6 +1,6 @@
 const D = window.__D || JSON.parse(document.getElementById('dados').textContent);
 { const A = window.__A || JSON.parse(document.getElementById('agora').textContent), k = A.teste || 'agora';
-  D.teste = A.teste; D.calculado = A.calculado; D.momentos = { [k]: A.carimbo }; D.reguas = { [k]: A.reguas };
+  D.teste = A.teste; D.calculado = A.calculado; D.ana = A.ana; D.momentos = { [k]: A.carimbo }; D.reguas = { [k]: A.reguas };
   D.mancha = { u: A.u, mancha: A.mancha, ha: A.ha }; D.trechos = A.trechos;
   for (const h of D.hex) { const a = A.hex[h.h]; h.dom = a ? a[0] : 0; h.m = { [k]: a ? [a[1], 0, a[2]] : [0, 0, 0] }; h.fr = a ? [a[3], a[3]] : [0, 0]; } }
 const LINK_3D = D.link_3d || 'prototipo_aproximar.html';
@@ -303,7 +303,10 @@ addEventListener('resize', redimensionar);
   else e.textContent = `Dados de ${dt}`; }
 { const calc = D.calculado || D.ref, velho = !D.teste && calc && Date.now() - Date.parse(calc.replace(' ', 'T') + '-03:00') > 30 * 60e3;
   if ((velho || Q.get('parado')) && calc) { const e = document.getElementById('parado'); e.style.display = 'block';
-    e.textContent = `Mapa sem atualizar desde ${calc.slice(8, 10)}/${calc.slice(5, 7)} ${calc.slice(11, 16)}`; } }
+    e.textContent = `Mapa sem atualizar desde ${calc.slice(8, 10)}/${calc.slice(5, 7)} ${calc.slice(11, 16)}`; }
+  else if (D.ana && D.ana.pedidos && !D.ana.ok && !D.teste) { const e = document.getElementById('parado'), u = D.ana.ultima; e.style.display = 'block';
+    const desde = u ? ` desde ${u.slice(8, 10)}/${u.slice(5, 7)} ${u.slice(11, 16)}` : '';
+    e.textContent = D.ana.guardadas.length ? `A ANA não responde${desde}: mapa com as últimas leituras, de até 3 h` : `A ANA não responde${desde}: sem leitura recente das réguas`; } }
 const legendaPerto = () => `<div class="legenda"><div class="itens" style="grid-template-columns:1fr">${PERTO.map(([c, n, d]) => `<div><i style="background:${c}"></i><b>${n}</b> <span>${d}</span></div>`).join('')}</div></div>`;
 let pertoAgora = null;
 function painel() { const p = map.getZoom() >= Z_DET; if (p === pertoAgora) return; pertoAgora = p;

@@ -41,7 +41,8 @@ ou da literatura, e nada é ajustado só para "fechar" com uma cheia conhecida. 
 | Amarelo (**Incerteza**) | pode alagar ou não: só alaga no ponto mais alto da margem de erro |
 
 **Réguas:** a etiqueta mostra a leitura em metros. "≈" quer dizer que a régua parou e o nível foi estimado pelas
-vizinhas; "há 2 h" é a idade da leitura; ⚠ marca uma leitura que pede conferência (salto que o rio não faz, valor parado
+vizinhas; "há 2 h" é a idade da leitura (quando a ANA não responde, valem as últimas leituras, de até 3 h, e uma faixa
+avisa no alto; numa subida rápida, uma leitura de 3 h pode estar 2 a 3 m abaixo do rio); ⚠ marca uma leitura que pede conferência (salto que o rio não faz, valor parado
 há horas com o rio alto, nível fora de tudo o que a régua já mediu). A cor da etiqueta compara o nível com as **cotas
 oficiais** da régua: verde abaixo da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não
 há cota oficial.
@@ -87,8 +88,8 @@ A cada 15 minutos:
 
 ## Margem de erro e validação
 
-A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme a idade da leitura e a velocidade da
-subida; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido tirando uma régua
+A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme a idade da leitura e a velocidade com
+que o rio sobe ou baixa; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido tirando uma régua
 de cada vez**. Na cheia: Taquari ±1,7 m, Caí acima de Barca ±1,7 m, baixo Caí ±2,2 m, Delta do Jacuí e Guaíba ±0,5 m.
 No Taquari, no Caí acima de Barca e no Delta a margem também foi medida com o rio baixo e médio e muda com o estado do
 rio: Taquari ±0,5 m (baixo) e ±0,7 m (médio); Caí ±0,7 m (baixo) e ±0,8 m (médio); Delta ±0,6 m

@@ -43,7 +43,7 @@ ANA. Água que sobe dentro dele é rio, não cheia.</p>
 
 <h3>Réguas</h3>
 <p>A etiqueta mostra a leitura em metros. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>há 2 h</b>:
-a idade da leitura. <b>⚠</b>: leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio
+a idade da leitura (quando a ANA não responde, o mapa usa as últimas leituras, de até 3 h, e avisa no alto). <b>⚠</b>: leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio
 alto, nível fora de tudo o que a régua já mediu). A cor compara o nível com as <b>cotas oficiais</b> da régua: verde abaixo
 da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não há cota oficial.</p>
 <p>As caixas do painel contam as réguas lendo, as áreas com o rio normal e alagadas, e a área alagada além do leito
@@ -59,7 +59,7 @@ rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do níve
 <h3>Margem de erro (±)</h3>
 <p>O nível entre as réguas tem erro, medido tirando uma régua de cada vez. Na cheia: Taquari ±1,7 m, Caí ±1,7 a 2,2 m,
 Delta e Guaíba ±0,5 m. Com o rio baixo ou médio: Taquari ±0,5 a 0,7 m, Caí acima de Barca ±0,7 a 0,8 m, Delta ±0,4 a
-0,6 m; no baixo Caí e no Sinos, a de cheia. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo, mais
+0,6 m; no baixo Caí e no Sinos, a de cheia. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo ou baixando, mais
 ainda quando estimada. A régua de Encantado leva uma correção provisória de +1,1 m (±0,4 m) e aparece com ⚠. A mancha é feita com o nível menos e mais a margem: daí o vermelho e o amarelo. No teste às cegas
 da cheia de setembro de 2026, a margem cobriu o erro em 86 a 98% das horas; o cálculo recebeu correções
 depois disso e ainda não passou por outra cheia.</p>
