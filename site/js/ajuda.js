@@ -58,13 +58,19 @@ rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do níve
 
 <h3>Margem de erro (±)</h3>
 <p>O nível entre as réguas tem erro, medido tirando uma régua de cada vez. Na cheia: Taquari ±1,7 m, Caí ±1,7 a 2,2 m,
-Delta e Guaíba ±0,5 m. Com o rio baixo ou médio: Taquari ±0,4 a 0,6 m, Caí acima de Barca ±0,7 a 0,8 m, Delta ±0,4 a
+Delta e Guaíba ±0,5 m. Com o rio baixo ou médio: Taquari ±0,6 m, Caí acima de Barca ±0,7 a 0,8 m, Delta ±0,5 a
 0,6 m; no baixo Caí e no Sinos, a de cheia. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo ou baixando, mais
 ainda quando estimada. A mancha é feita com o nível menos e mais a margem: daí o vermelho e o amarelo. No teste às cegas
 da cheia de setembro de 2026, a margem cobriu o erro em 86 a 98% das horas; o cálculo recebeu correções
 depois disso e ainda não passou por outra cheia.</p>
 <p>O mapa não vê a calha debaixo d'água, diques pequenos, bueiros nem a chuva que alaga a cidade: só a cheia dos rios,
 e só onde há régua.</p>
+
+<h3>Ajustes em uso</h3>
+<p>A regra é uma só para todos os rios, e o que foi medido vem primeiro. Onde falta a medida, há ajustes: o zero de 11
+réguas é estimado por satélite (±0,1 a 0,5 m); o zero de Barca do Caí usa o sinal negativo, contra a nota do SGB; o nível
+em que cada dique deixa passar a água vem das cheias de 2023 e 2024; e uma régua parada é estimada pela vizinha. A lista completa
+está no <a href="https://github.com/zecazeco/mapa-cheias-rs#ajustes-em-uso" target="_blank" rel="noopener">repositório do mapa</a>.</p>
 
 <h3>De onde vêm os dados</h3>
 <p>Réguas: ANA (telemetria e séries históricas) e Defesa Civil do RS. Zeros e cotas das réguas: SGB e Governo do RS.

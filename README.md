@@ -67,7 +67,9 @@ A cada 15 minutos:
    satélite: altimetria da superfície da água do **SWOT** (NASA/CNES), laser do **ICESat-2** (NASA) e o perfil do rio no
    relevo. Uma medida do SWOT só entra se as outras medidas da mesma passagem, a até 2 km, a confirmarem (até 1 m da
    reta delas); e sai a medida que faz a linha d'água subir rio abaixo (mais de 1 m acima de uma régua ou das medidas
-   rio acima, na mesma passagem). Assim a água ao lado do rio e as medidas isoladas ficam fora. Cada fonte entra com
+   rio acima, na mesma passagem). Assim a água ao lado do rio e as medidas isoladas ficam fora. Das
+   passagens, valem as cinco com o rio mais parecido com o de agora; cada uma vira uma linha contínua com as próprias
+   medidas, e o nível usa a mediana das cinco linhas. Cada fonte entra com
    peso pelo seu erro, medido tirando uma régua de cada vez e tentando adivinhá-la (no Delta, só em réguas a pelo
    menos 500 m da vizinha: mais perto, qualquer fonte acerta). Nas barragens a linha d'água tem um degrau. Em Bom
    Retiro do Sul, o nível logo acima da barragem vem da relação medida pelo SWOT com a régua de jusante: o lago fica em
@@ -92,8 +94,8 @@ A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme
 que o rio sobe ou baixa; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido tirando uma régua
 de cada vez**. Na cheia: Taquari ±1,7 m, Caí acima de Barca ±1,7 m, baixo Caí ±2,2 m, Delta do Jacuí e Guaíba ±0,5 m.
 No Taquari, no Caí acima de Barca e no Delta a margem também foi medida com o rio baixo e médio e muda com o estado do
-rio: Taquari ±0,4 m (baixo) e ±0,6 m (médio); Caí ±0,7 m (baixo) e ±0,8 m (médio); Delta ±0,6 m
-(baixo) e ±0,4 m (médio). No baixo Caí e no Sinos vale a margem de cheia em qualquer estado. No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida (±2,2 m).
+rio: Taquari ±0,6 m (baixo e médio); Caí ±0,7 m (baixo) e ±0,8 m (médio); Delta ±0,6 m
+(baixo) e ±0,5 m (médio). No baixo Caí e no Sinos vale a margem de cheia em qualquer estado. No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida (±2,2 m).
 
 Conferências feitas:
 - **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 77% das marcas
@@ -112,13 +114,34 @@ Conferências feitas:
 - Encantado: na cheia de setembro de 2023 a régua mudou de lugar, 1,1 km rio abaixo (posição do cadastro da ANA). O
   cálculo usa a régua no lugar em que ela estava em cada data, com o zero oficial, sem correção no nível. No lugar novo, a
   leitura bate com a água medida pelo SWOT (diferença mediana de 4 cm).
-- Taquari, 8 km acima de Estrela (km 59,6 a 60,6): em cheia grande o nível calculado sobe rio abaixo, o que um rio não
-  faz (até 1,3 m na reprodução de maio de 2024). Em estudo.
+- Em alguns trechos o nível calculado ainda sobe rio abaixo, o que um rio não faz: até 1,0 m logo acima da barragem de
+  Bom Retiro do Sul e 0,8 m uns 8 km acima de Estrela, na reprodução de maio de 2024. É ruído das medidas de satélite; não foi
+  tirado à mão.
 - No Jacuí (São Jerônimo e Charqueadas) o cálculo só foi testado com o rio baixo e médio, de agosto a dezembro de 2026,
   quando as réguas da Defesa Civil passaram a ter dados. A margem de cheia dali vem de outras réguas do Delta.
 - O relevo de 30 m não vê diques pequenos, bueiros e valas; a água pode aparecer onde não chega, ou o contrário.
 - Só a cheia dos rios: alagamento por chuva forte na cidade, falta de drenagem ou enxurrada em arroio não entram.
 - Só onde há régua: rios sem régua, ou com todas as réguas paradas, ficam sem cálculo.
+
+## Ajustes em uso
+
+O que foi medido no rio vem primeiro, e a regra de cálculo é uma só para todos os rios. Onde falta a medida, há estes
+ajustes:
+
+| Onde | O que é feito | Por quê |
+|---|---|---|
+| Barca do Caí | zero da régua em −0,76 m, com o sinal trocado em relação à nota do SGB (+0,756) | o HidroWeb e o relatório do sistema de alerta do Caí dão o valor negativo |
+| Defesa Civil no Delta e no Guaíba: São Jerônimo, Charqueadas, Eldorado do Sul, Ipanema, Barra do Ribeiro e Itapuã | zero estimado pelo SWOT (±0,1 m) | sem zero nivelado |
+| Caí: Nova Petrópolis-Caxias, Vale Real, Feliz e Bom Princípio | zero estimado pelo SWOT (±0,5 m) | sem zero nivelado |
+| Sinos: Foz do Paranhana | zero estimado pelo SWOT e pelo ICESat-2 (±0,3 m) | sem zero nivelado |
+| Ipanema (Defesa Civil) | leitura abaixo de 0,85 m não vale | o sensor não desce disso |
+| Ponte da BR-386, Triunfo e São Jerônimo (SGB) | fora do cálculo | zero incoerente, ou sem telemetria |
+| Régua parada | nível estimado pela vizinha ("≈") | sem leitura |
+| Régua da cidade de Taquari parada | nível do Delta na foz do Taquari | fecha o trecho final do rio |
+| Diques | área seca até o nível em que alagou nas cheias de 2023 e 2024 | altura do dique não medida |
+| Sinos acima de Campo Bom | peso das fontes arbitrado e a maior margem medida nos outros rios | nenhuma régua no meio para medir |
+
+Sem ajuste, com dúvida em aberto: em Montenegro vale o zero oficial, embora o SWOT sugira 0,4 m a mais.
 
 ## Fontes de dados
 
