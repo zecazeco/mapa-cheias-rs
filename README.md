@@ -92,13 +92,24 @@ A cada 15 minutos:
 
 A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme a idade da leitura e a velocidade com
 que o rio sobe ou baixa; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido tirando uma régua
-de cada vez**. Na cheia: Taquari ±1,7 m, Caí acima de Barca ±1,7 m, baixo Caí ±2,2 m, Delta do Jacuí e Guaíba ±0,5 m.
-No Taquari, no Caí acima de Barca e no Delta a margem também foi medida com o rio baixo e médio e muda com o estado do
-rio: Taquari ±0,6 m (baixo e médio); Caí ±0,7 m (baixo) e ±0,8 m (médio); Delta ±0,6 m
-(baixo) e ±0,5 m (médio). No baixo Caí e no Sinos vale a margem de cheia em qualquer estado. No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida (±2,2 m).
+de cada vez**, em todos os rios pela mesma regra. É o valor que cobre 9 de cada 10 horas medidas e muda com o estado do rio:
+
+| Rio | baixo | médio | cheio, no leito | fora do leito |
+|---|---|---|---|---|
+| Taquari | ±0,6 m | ±0,6 m | ±0,9 m | ±2,0 m |
+| Caí acima de Barca | ±0,7 m | ±0,8 m | ±1,0 m | ±1,7 m |
+| Baixo Caí | ±0,7 m | ±1,0 m | ±2,1 m | ±1,9 m |
+| Delta do Jacuí e Guaíba | ±0,6 m | ±0,5 m | ±0,5 m | ±0,5 m |
+| Sinos acima de Campo Bom | ±0,7 m | ±1,0 m | ±2,1 m | ±2,0 m |
+
+No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida nos outros rios.
+
+**Onde a margem não basta:** numa cheia como a de maio de 2024 o erro fora do leito passou da margem em 1 de cada 3 horas
+medidas (até 6,9 m em Estrela). No baixo Caí, com o rio subindo rápido, o mapa tende a mostrar água a mais, porque a onda
+ainda não chegou a Montenegro: na cheia de setembro de 2026 a margem cobriu 6 de cada 10 horas ali.
 
 Conferências feitas:
-- **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 77% das marcas
+- **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 79% das marcas
   ficaram dentro da margem.
 - **Teste às cegas na cheia de setembro de 2026**, com o método congelado antes: a margem cobriu o erro em 86% das horas
   no Taquari, 90% no baixo Caí, 98% no Caí alto e 97% no Delta; o erro no pico ficou dentro de ±1 m em 9 de 12 réguas.
@@ -118,7 +129,7 @@ Conferências feitas:
   Bom Retiro do Sul e 0,8 m uns 8 km acima de Estrela, na reprodução de maio de 2024. É ruído das medidas de satélite; não foi
   tirado à mão.
 - No Jacuí (São Jerônimo e Charqueadas) o cálculo só foi testado com o rio baixo e médio, de agosto a dezembro de 2026,
-  quando as réguas da Defesa Civil passaram a ter dados. A margem de cheia dali vem de outras réguas do Delta.
+  quando as réguas da Defesa Civil passaram a ter dados. A margem dali vem de outras réguas do Delta.
 - O relevo de 30 m não vê diques pequenos, bueiros e valas; a água pode aparecer onde não chega, ou o contrário.
 - Só a cheia dos rios: alagamento por chuva forte na cidade, falta de drenagem ou enxurrada em arroio não entram.
 - Só onde há régua: rios sem régua, ou com todas as réguas paradas, ficam sem cálculo.
