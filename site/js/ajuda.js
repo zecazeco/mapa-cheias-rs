@@ -58,7 +58,7 @@ rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do níve
 
 <h3>Margem de erro (±)</h3>
 <p>O nível entre as réguas tem erro, medido tirando uma régua de cada vez. Ele muda com
-o rio: baixo ou médio, ±0,5 a 1,0 m; cheio, dentro do leito, ±0,5 a 2,1 m; fora do leito, ±0,5 m no Delta e no Guaíba e ±1,7 a
+o rio: baixo ou médio, ±0,4 a 0,8 m; cheio, dentro do leito, ±0,5 a 1,7 m; fora do leito, ±0,5 m no Delta e no Guaíba e ±1,5 a
 2,0 m nos outros. Numa cheia como a de maio de 2024 o erro pode passar disso, e no baixo Caí, com o rio subindo rápido, o
 mapa tende a mostrar água a mais. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo ou baixando, mais
 ainda quando estimada. A mancha é feita com o nível menos e mais a margem: daí o vermelho e o amarelo. No teste às cegas
@@ -69,8 +69,8 @@ e só onde há régua.</p>
 
 <h3>Ajustes em uso</h3>
 <p>A regra é uma só para todos os rios, e o que foi medido vem primeiro. Onde falta a medida, há ajustes: o zero de 11
-réguas é estimado por satélite (±0,1 a 0,5 m); o zero de Barca do Caí usa o sinal negativo, contra a nota do SGB; o nível
-em que cada dique deixa passar a água vem das cheias de 2023 e 2024; e uma régua parada é estimada pela vizinha. A lista completa
+réguas é estimado por satélite (±0,1 a 0,5 m); o zero de Barca do Caí usa o sinal negativo, contra a nota do SGB; o de Montenegro
+tem 0,40 m a mais, provisório, porque a régua lê abaixo da água; o nível em que cada dique deixa passar a água vem das cheias de 2023 e 2024; e uma régua parada é estimada pela vizinha. A lista completa
 está no <a href="https://github.com/zecazeco/mapa-cheias-rs#ajustes-em-uso" target="_blank" rel="noopener">repositório do mapa</a>.</p>
 
 <h3>De onde vêm os dados</h3>

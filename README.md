@@ -98,9 +98,9 @@ de cada vez**, em todos os rios pela mesma regra. É o valor que cobre 9 de cada
 |---|---|---|---|---|
 | Taquari | ±0,6 m | ±0,6 m | ±0,9 m | ±2,0 m |
 | Caí acima de Barca | ±0,7 m | ±0,8 m | ±1,0 m | ±1,7 m |
-| Baixo Caí | ±0,7 m | ±1,0 m | ±2,1 m | ±1,9 m |
+| Baixo Caí | ±0,4 m | ±0,6 m | ±1,7 m | ±1,5 m |
 | Delta do Jacuí e Guaíba | ±0,6 m | ±0,5 m | ±0,5 m | ±0,5 m |
-| Sinos acima de Campo Bom | ±0,7 m | ±1,0 m | ±2,1 m | ±2,0 m |
+| Sinos acima de Campo Bom | ±0,7 m | ±0,8 m | ±1,7 m | ±2,0 m |
 
 No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida nos outros rios.
 
@@ -119,7 +119,7 @@ Conferências feitas:
 
 - O satélite e o relevo não veem a **calha debaixo d'água** nem a parte da várzea que escoa: entre réguas distantes o
   erro na cheia pode passar de 1,5 m. Por isso a faixa amarela.
-- Pontos fracos conhecidos: Montenegro (zero da régua em conferência; perto dela o SWOT mede água fora do rio, e
+- Pontos fracos conhecidos: Montenegro (zero da régua com correção provisória, pouco conferida acima de 5 m de régua; perto dela o SWOT mede água fora do rio, e
   essas medidas saem pela regra de não subir rio abaixo) e a barragem de Bom Retiro do Sul na cheia (a perda de
   ~1,4 m com a barragem afogada foi medida em só 3 passagens).
 - Encantado: na cheia de setembro de 2023 a régua mudou de lugar, 1,1 km rio abaixo (posição do cadastro da ANA). O
@@ -142,6 +142,7 @@ ajustes:
 | Onde | O que é feito | Por quê |
 |---|---|---|
 | Barca do Caí | zero da régua em −0,76 m, com o sinal trocado em relação à nota do SGB (+0,756) | o HidroWeb e o relatório do sistema de alerta do Caí dão o valor negativo |
+| Montenegro | zero oficial mais 0,40 m (±0,15 m), provisório | a régua lê abaixo da água medida pelo satélite (0,40 m, em 42 passagens de 2023 a 2026) e pela régua da Defesa Civil a 1,9 km (0,37 m); com o zero oficial, ficava abaixo de Porto Alegre com o rio baixo |
 | Defesa Civil no Delta e no Guaíba: São Jerônimo, Charqueadas, Eldorado do Sul, Ipanema, Barra do Ribeiro e Itapuã | zero estimado pelo SWOT (±0,1 m) | sem zero nivelado |
 | Caí: Nova Petrópolis-Caxias, Vale Real, Feliz e Bom Princípio | zero estimado pelo SWOT (±0,5 m) | sem zero nivelado |
 | Sinos: Foz do Paranhana | zero estimado pelo SWOT e pelo ICESat-2 (±0,3 m) | sem zero nivelado |
@@ -151,8 +152,6 @@ ajustes:
 | Régua da cidade de Taquari parada | nível do Delta na foz do Taquari | fecha o trecho final do rio |
 | Diques | área seca até o nível em que alagou nas cheias de 2023 e 2024 | altura do dique não medida |
 | Sinos acima de Campo Bom | peso das fontes arbitrado e a maior margem medida nos outros rios | nenhuma régua no meio para medir |
-
-Sem ajuste, com dúvida em aberto: em Montenegro vale o zero oficial, embora o SWOT sugira 0,4 m a mais.
 
 ## Fontes de dados
 
