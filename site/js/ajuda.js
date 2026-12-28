@@ -38,8 +38,9 @@ ${it('#3a4652', '<b>Sem dado</b>: nenhum rio com régua passa por ali.')}
 ${it('#4d9be0', '<b>Normal</b>: rio no leito.')}
 ${it('#d63a2f', '<b>Alagado</b>: água fora do leito, mesmo descontando a margem de erro.')}
 ${it('#e8c547', '<b>Incerteza</b>: pode alagar ou não, conforme a margem de erro.')}
-<p>O <b>leito</b> é o espaço que o rio ocupa também nas cheias comuns: vai até o nível que cada régua atinge em 2 de cada 3
-anos, tirado da série histórica da ANA. A água que sobe dentro dele conta como normal.</p>
+<p>O <b>leito</b> vai até a cheia comum, mas nunca acima da cota oficial de inundação. Cheia comum é o nível que o rio atinge
+em 2 de cada 3 anos em cada régua, tirado da série histórica da ANA. A água que sobe dentro do leito conta como normal. O
+mapa pode mostrar alagado antes da cota oficial: é o rio saindo para a várzea, ainda sem dano na cidade.</p>
 
 <h3>Réguas</h3>
 <p>A etiqueta mostra a leitura em metros. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>há 2 h</b>:
@@ -60,7 +61,7 @@ rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do níve
 <p>O nível entre as réguas tem erro, medido tirando uma régua de cada vez. Ele muda com
 o rio e com a onda da cheia. Sem onda no trecho: rio baixo ou médio, ±0,4 a 0,8 m; cheio, dentro do leito, ±0,5 a 1,0 m; fora
 do leito, ±0,4 m no Delta e no Guaíba e ±0,7 a 1,8 m nos outros. Com a onda ainda a caminho da régua de baixo, a margem
-cresce: até ±1,2 m com o rio médio, ±1,9 m cheio e ±2,3 m fora do leito. Com réguas paradas no
+cresce: até ±1,2 m com o rio médio, ±1,8 m cheio e ±2,3 m fora do leito. Com réguas paradas no
 meio do trecho, vale o erro medido com as mesmas réguas paradas, se for maior: em cheia grande no Taquari chega a vários metros. Numa cheia como a de maio de 2024 o erro pode passar disso, e no baixo Caí, com o rio subindo rápido, o
 mapa tende a mostrar água a mais. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo ou baixando, mais
 ainda quando estimada. A mancha é feita com o nível menos e mais a margem: daí o vermelho e o amarelo. No teste às cegas

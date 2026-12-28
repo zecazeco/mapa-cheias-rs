@@ -79,8 +79,10 @@ A cada 15 minutos:
    precisa subir para chegar até ele **pelo caminho do rio** (uma baixada isolada atrás de um morro não enche só porque
    está baixa). O "rio de sempre" é a água permanente do ESA WorldCover ligada à linha do rio. Na rodada, alaga o
    bloco onde o nível do rio passa dessa altura.
-6. **Leito.** O leito é o espaço que o rio ocupa também nas cheias comuns: vai até o nível que cada régua atinge em 2 de cada 3 anos, calculado na série
-   histórica da ANA (várias réguas têm mais de 70 anos de dados). A água que sobe dentro dele conta como normal.
+6. **Leito.** O leito vai até a **cheia comum, mas nunca acima da cota oficial de inundação** da régua. Cheia comum é o nível que cada régua atinge em 2 de cada 3 anos, calculado na série
+   histórica da ANA (várias réguas têm mais de 70 anos de dados). A água que sobe dentro do leito conta como
+   normal. Só em Montenegro (6,00 m) e em Barca do Caí (10,50 m) a cota oficial fica abaixo da cheia comum (6,82 e 10,98 m). Onde a
+   cota oficial é mais alta, o mapa mostra alagado antes dela: é o rio saindo para a várzea, ainda sem dano na cidade.
 7. **Diques e afluentes.** Áreas protegidas por diques (pôlderes) ficam secas enquanto o rio não passa do nível em que
    elas alagaram em 2024; se alagam, continuam alagadas. Nos afluentes, a água do rio principal entra pelo vale até o
    nível do rio (remanso).
@@ -99,10 +101,10 @@ Montenegro):
 | Rio | baixo | médio | cheio, no leito | fora do leito |
 |---|---|---|---|---|
 | Taquari | ±0,6 / ±0,5 m | ±0,6 / ±0,5 m | ±0,8 / ±1,0 m | ±1,8 / ±2,2 m |
-| Caí acima de Barca | ±0,7 / ±0,7 m | ±0,8 / ±0,8 m | ±1,0 / ±0,8 m | ±1,4 / ±1,7 m |
-| Baixo Caí | ±0,4 / ±0,3 m | ±0,5 / ±1,2 m | ±0,6 / ±1,9 m | ±0,7 / ±2,3 m |
-| Delta do Jacuí e Guaíba | ±0,6 / ±0,6 m | ±0,5 / ±0,8 m | ±0,5 / ±0,5 m | ±0,4 / ±0,5 m |
-| Sinos acima de Campo Bom | ±0,7 / ±0,7 m | ±0,8 / ±1,2 m | ±1,0 / ±1,9 m | ±1,8 / ±2,3 m |
+| Caí acima de Barca | ±0,7 / ±0,7 m | ±0,8 / ±0,8 m | ±1,0 / ±0,8 m | ±1,6 / ±1,6 m |
+| Baixo Caí | ±0,4 / ±0,3 m | ±0,5 / ±1,2 m | ±0,6 / ±1,8 m | ±0,7 / ±2,3 m |
+| Delta do Jacuí e Guaíba | ±0,6 / ±0,6 m | ±0,5 / ±0,8 m | ±0,5 / ±0,5 m | ±0,5 / ±0,5 m |
+| Sinos acima de Campo Bom | ±0,7 / ±0,7 m | ±0,8 / ±1,2 m | ±1,0 / ±1,8 m | ±1,8 / ±2,3 m |
 
 No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida nos outros rios.
 
