@@ -34,12 +34,12 @@ ${it('repeating-linear-gradient(135deg,#8a97a4 0 2px,#4a5866 2px 5px)', '<b>Sem 
 ${it('#3a4652', '<b>Sem dado</b>: nenhum rio com régua passa por ali.')}
 <p>Tocar numa área aproxima o mapa naquele ponto. A busca leva direto à cidade.</p>
 
-<h3>De perto: a água em quadradinhos de 60 m</h3>
-${it('#4d9be0', '<b>Rio</b>: água dentro do leito (até a cheia que acontece quase todo ano).')}
-${it('#d63a2f', '<b>Alagado</b>: tem água mesmo no ponto mais baixo da margem de erro.')}
-${it('#e8c547', '<b>Incerteza</b>: pode alagar ou não; só alaga no ponto mais alto da margem de erro.')}
-<p>O <b>leito</b> é a cheia de todo ano: o nível que cada régua atinge em 2 de cada 3 anos, tirado da série histórica da
-ANA. Água que sobe dentro dele é rio, não cheia.</p>
+<h3>De perto: a água em blocos de 60 m</h3>
+${it('#4d9be0', '<b>Normal</b>: rio no leito.')}
+${it('#d63a2f', '<b>Alagado</b>: água fora do leito, mesmo descontando a margem de erro.')}
+${it('#e8c547', '<b>Incerteza</b>: pode alagar ou não, conforme a margem de erro.')}
+<p>O <b>leito</b> é o espaço que o rio ocupa também nas cheias comuns: vai até o nível que cada régua atinge em 2 de cada 3
+anos, tirado da série histórica da ANA. A água que sobe dentro dele conta como normal.</p>
 
 <h3>Réguas</h3>
 <p>A etiqueta mostra a leitura em metros. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>há 2 h</b>:
@@ -52,7 +52,7 @@ da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza cla
 <h3>Como é calculado</h3>
 <p>Cada leitura vira metros acima do nível do mar (referencial oficial de Imbituba) com o zero oficial da régua. Entre
 duas réguas, o nível é a reta entre elas mais a forma da linha d'água medida por satélite (SWOT e ICESat-2) e pelo relevo.
-Um quadradinho alaga quando esse nível passa da altura que a água precisa subir para chegar até ele <b>pelo caminho do
+Um bloco alaga quando esse nível passa da altura que a água precisa subir para chegar até ele <b>pelo caminho do
 rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do nível em que alagaram em 2024; nos afluentes, a
 água do rio principal entra pelo vale.</p>
 
@@ -60,7 +60,8 @@ rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do níve
 <p>O nível entre as réguas tem erro, medido tirando uma régua de cada vez. Ele muda com
 o rio e com a onda da cheia. Sem onda no trecho: rio baixo ou médio, ±0,4 a 0,8 m; cheio, dentro do leito, ±0,5 a 1,0 m; fora
 do leito, ±0,4 m no Delta e no Guaíba e ±0,7 a 1,8 m nos outros. Com a onda ainda a caminho da régua de baixo, a margem
-cresce: até ±1,2 m com o rio médio, ±1,9 m cheio e ±2,3 m fora do leito. Numa cheia como a de maio de 2024 o erro pode passar disso, e no baixo Caí, com o rio subindo rápido, o
+cresce: até ±1,2 m com o rio médio, ±1,9 m cheio e ±2,3 m fora do leito. Com réguas paradas no
+meio do trecho, vale o erro medido com as mesmas réguas paradas, se for maior: em cheia grande no Taquari chega a vários metros. Numa cheia como a de maio de 2024 o erro pode passar disso, e no baixo Caí, com o rio subindo rápido, o
 mapa tende a mostrar água a mais. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo ou baixando, mais
 ainda quando estimada. A mancha é feita com o nível menos e mais a margem: daí o vermelho e o amarelo. No teste às cegas
 da cheia de setembro de 2026, a margem cobriu o erro em 86 a 98% das horas; o cálculo recebeu correções

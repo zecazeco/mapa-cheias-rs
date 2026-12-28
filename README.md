@@ -32,13 +32,13 @@ ou da literatura, e nada é ajustado só para "fechar" com uma cheia conhecida. 
 | Hachurado (**Sem leitura recente**) | há régua no rio, mas ela e as vizinhas que a substituem estão sem dado há mais de 3 h |
 | Cinza escuro (**Sem dado**) | nenhum rio com régua passa por ali; o modelo não calcula |
 
-**De perto**, a água aparece pintada em quadradinhos de 60 m:
+**De perto**, a água aparece em blocos de 60 m:
 
 | Cor | Significado |
 |---|---|
-| Azul (**Rio**) | água dentro do leito (até a cheia que acontece quase todo ano) |
-| Vermelho (**Alagado**) | tem água mesmo no ponto mais baixo da margem de erro |
-| Amarelo (**Incerteza**) | pode alagar ou não: só alaga no ponto mais alto da margem de erro |
+| Azul (**Normal**) | rio no leito |
+| Vermelho (**Alagado**) | água fora do leito, mesmo descontando a margem de erro |
+| Amarelo (**Incerteza**) | pode alagar ou não, conforme a margem de erro |
 
 **Réguas:** a etiqueta mostra a leitura em metros. "≈" quer dizer que a régua parou e o nível foi estimado pelas
 vizinhas; "há 2 h" é a idade da leitura (quando a ANA não responde, valem as últimas leituras, de até 3 h, e uma faixa
@@ -75,13 +75,12 @@ A cada 15 minutos:
    Retiro do Sul, o nível logo acima da barragem vem da relação medida pelo SWOT com a régua de jusante: o lago fica em
    ~12,2 m e, quando a cheia afoga a barragem, ~1,4 m acima da régua. Em Amarópolis, sem régua junto, cada lado usa só
    as medidas daquele lado. A linha dos rios vem do OpenStreetMap, conferida com imagens do Sentinel-2.
-5. **Mancha.** O relevo (FABDEM, 30 m) foi preparado uma vez: para cada quadradinho de 60 m, a altura que a água
+5. **Mancha.** O relevo (FABDEM, 30 m) foi preparado uma vez: para cada bloco de 60 m, a altura que a água
    precisa subir para chegar até ele **pelo caminho do rio** (uma baixada isolada atrás de um morro não enche só porque
    está baixa). O "rio de sempre" é a água permanente do ESA WorldCover ligada à linha do rio. Na rodada, alaga o
-   quadradinho onde o nível do rio passa dessa altura.
-6. **Leito.** O leito é a **cheia de todo ano**: o nível que cada régua atinge em 2 de cada 3 anos, calculado na série
-   histórica da ANA (várias réguas têm mais de 70 anos de dados). Água que sobe dentro dele é rio, não
-   cheia.
+   bloco onde o nível do rio passa dessa altura.
+6. **Leito.** O leito é o espaço que o rio ocupa também nas cheias comuns: vai até o nível que cada régua atinge em 2 de cada 3 anos, calculado na série
+   histórica da ANA (várias réguas têm mais de 70 anos de dados). A água que sobe dentro dele conta como normal.
 7. **Diques e afluentes.** Áreas protegidas por diques (pôlderes) ficam secas enquanto o rio não passa do nível em que
    elas alagaram em 2024; se alagam, continuam alagadas. Nos afluentes, a água do rio principal entra pelo vale até o
    nível do rio (remanso).
@@ -106,6 +105,10 @@ Montenegro):
 | Sinos acima de Campo Bom | ±0,7 / ±0,7 m | ±0,8 / ±1,2 m | ±1,0 / ±1,9 m | ±1,8 / ±2,3 m |
 
 No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida nos outros rios.
+
+**Com réguas paradas:** o trecho entre duas réguas lendo, com outras paradas no meio, usa o erro medido tirando esse mesmo grupo de
+réguas, se for maior que o da tabela. No Taquari, com quatro réguas paradas, a margem passou de cobrir 77% para 96% das horas
+medidas (50% para 88% na cheia de maio de 2024), e fora do leito chega a ±2,8 a 4,9 m. No Caí acima de Barca ainda há poucas medidas para isso.
 
 **Onde a margem não basta:** numa cheia como a de maio de 2024 o erro fora do leito passou da margem em 3 de cada 10 horas
 medidas (até 6,9 m em Estrela). No baixo Caí, com o rio subindo rápido, o mapa tende a mostrar água a mais, porque a onda

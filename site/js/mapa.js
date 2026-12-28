@@ -32,7 +32,7 @@ D.hex.forEach((h, i) => { h.i = i; if (typeof h.v[0] === 'number') { const v = h
 const GJ_HEX = fc(D.hex.map(h => ({ type: 'Feature', id: h.i, properties: { ...estiloHex(h), dado: comDado(h) ? 1 : 0 }, geometry: { type: 'Polygon', coordinates: [anel(h.v)] } })));
 const MANCHA = D.mancha || null;
 const GJ_F8 = fc(F8.map((f, i) => ({ type: 'Feature', id: i, properties: { ...estiloFilho(f), p: f[F_3D] ? 1 : 0 }, geometry: { type: 'Polygon', coordinates: [anel(f.pts)] } })));
-const PERTO = [['#4d9be0', 'Rio', 'água dentro do leito (até a cheia de todo ano)'], [ALERTA[3][1], 'Alagado', 'tem água mesmo no ponto mais baixo da margem de erro'],
+const PERTO = [['#4d9be0', 'Normal', 'rio no leito'], [ALERTA[3][1], 'Alagado', 'água fora do leito, mesmo descontando a margem de erro'],
   [ALERTA[1][1], 'Incerteza', 'pode alagar ou não (margem de erro' + (MANCHA ? ` ±${MANCHA.u.toFixed(1).replace('.', ',')} m` : '') + ')']];
 const COR_MANCHA = ['match', ['get', 'c'], 1, PERTO[0][0], 2, PERTO[1][0], PERTO[2][0]];
 const GJ_MASC = fc([{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-179, -85], [179, -85], [179, 85], [-179, 85], [-179, -85]], ...D.contorno.map(anel)] } }]);

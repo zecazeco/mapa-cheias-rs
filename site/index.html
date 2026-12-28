@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mnc6DCweCaUrtASuAe/R8UT+BmO+vZgWUONamieoEWA=' 'sha256-psdoEaF+OD0AdJ1e76hQR7/0SmmnAAyuidw3bPp8FGE=' 'sha256-P9+i5BiGyokUX/E6VbPd+3JkbQYOI1Dw1fvK0CkFrUg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://gibs.earthdata.nasa.gov; connect-src 'self' https://server.arcgisonline.com https://gibs.earthdata.nasa.gov; worker-src blob:; child-src blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mnc6DCweCaUrtASuAe/R8UT+BmO+vZgWUONamieoEWA=' 'sha256-psdoEaF+OD0AdJ1e76hQR7/0SmmnAAyuidw3bPp8FGE=' 'sha256-tItQatnh0tc44zR8b547t+W+DFBdvXM9zSg+u0oI5U0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://gibs.earthdata.nasa.gov; connect-src 'self' https://server.arcgisonline.com https://gibs.earthdata.nasa.gov; worker-src blob:; child-src blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1622">
@@ -89,10 +89,10 @@ button{font:inherit;color:inherit}
 <script>performance.mark('lib0')</script>
 <script src="lib/maplibre-gl.js?v=8d00c7860a"></script>
 <script>performance.mark('lib1')</script>
-<script src="js/ajuda.js?v=b0c4a4accd"></script>
+<script src="js/ajuda.js?v=d4f3db3658"></script>
 <script>
 Promise.all([fetch('dados/mapa.json?v=6efac0bd50').then(r => r.json()), fetch('dados/agora.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json())])
-  .then(([d, a]) => { window.__D = d; window.__A = a; const s = document.createElement('script'); s.src = 'js/mapa.js?v=18afd8d3b8'; document.body.appendChild(s); });
+  .then(([d, a]) => { window.__D = d; window.__A = a; const s = document.createElement('script'); s.src = 'js/mapa.js?v=d10d1a6dae'; document.body.appendChild(s); });
 </script>
 </body>
 </html>
