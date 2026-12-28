@@ -58,8 +58,9 @@ rio</b> (relevo FABDEM). Áreas com dique ficam secas até o rio passar do níve
 
 <h3>Margem de erro (±)</h3>
 <p>O nível entre as réguas tem erro, medido tirando uma régua de cada vez. Ele muda com
-o rio: baixo ou médio, ±0,4 a 0,8 m; cheio, dentro do leito, ±0,5 a 1,7 m; fora do leito, ±0,5 m no Delta e no Guaíba e ±1,5 a
-2,0 m nos outros. Numa cheia como a de maio de 2024 o erro pode passar disso, e no baixo Caí, com o rio subindo rápido, o
+o rio e com a onda da cheia. Sem onda no trecho: rio baixo ou médio, ±0,4 a 0,8 m; cheio, dentro do leito, ±0,5 a 1,0 m; fora
+do leito, ±0,4 m no Delta e no Guaíba e ±0,7 a 1,8 m nos outros. Com a onda ainda a caminho da régua de baixo, a margem
+cresce: até ±1,2 m com o rio médio, ±1,9 m cheio e ±2,3 m fora do leito. Numa cheia como a de maio de 2024 o erro pode passar disso, e no baixo Caí, com o rio subindo rápido, o
 mapa tende a mostrar água a mais. Some-se o erro da régua: ±0,3 m lendo agora, mais com uma leitura antiga e o rio subindo ou baixando, mais
 ainda quando estimada. A mancha é feita com o nível menos e mais a margem: daí o vermelho e o amarelo. No teste às cegas
 da cheia de setembro de 2026, a margem cobriu o erro em 86 a 98% das horas; o cálculo recebeu correções

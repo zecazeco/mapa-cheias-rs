@@ -92,21 +92,24 @@ A cada 15 minutos:
 
 A margem junta o erro da régua (±0,3 m com a régua lendo agora, mais conforme a idade da leitura e a velocidade com
 que o rio sobe ou baixa; o pior erro do teste para régua estimada) com o erro do nível entre as réguas, **medido tirando uma régua
-de cada vez**, em todos os rios pela mesma regra. É o valor que cobre 9 de cada 10 horas medidas e muda com o estado do rio:
+de cada vez**, em todos os rios pela mesma regra. É o valor que cobre 9 de cada 10 horas medidas e muda com o estado do rio e
+com a onda da cheia: na tabela, **sem onda / com onda** no trecho. Há onda quando uma régua subiu mais de 30 cm em 3 h e ainda não
+passou o tempo que a cheia leva até a régua de baixo, medido nas cheias (1 a 5 h no vale do Taquari, 14 h de Barca do Caí a
+Montenegro):
 
 | Rio | baixo | médio | cheio, no leito | fora do leito |
 |---|---|---|---|---|
-| Taquari | ±0,6 m | ±0,6 m | ±0,9 m | ±2,0 m |
-| Caí acima de Barca | ±0,7 m | ±0,8 m | ±1,0 m | ±1,7 m |
-| Baixo Caí | ±0,4 m | ±0,6 m | ±1,7 m | ±1,5 m |
-| Delta do Jacuí e Guaíba | ±0,6 m | ±0,5 m | ±0,5 m | ±0,5 m |
-| Sinos acima de Campo Bom | ±0,7 m | ±0,8 m | ±1,7 m | ±2,0 m |
+| Taquari | ±0,6 / ±0,5 m | ±0,6 / ±0,5 m | ±0,8 / ±1,0 m | ±1,8 / ±2,2 m |
+| Caí acima de Barca | ±0,7 / ±0,7 m | ±0,8 / ±0,8 m | ±1,0 / ±0,8 m | ±1,4 / ±1,7 m |
+| Baixo Caí | ±0,4 / ±0,3 m | ±0,5 / ±1,2 m | ±0,6 / ±1,9 m | ±0,7 / ±2,3 m |
+| Delta do Jacuí e Guaíba | ±0,6 / ±0,6 m | ±0,5 / ±0,8 m | ±0,5 / ±0,5 m | ±0,4 / ±0,5 m |
+| Sinos acima de Campo Bom | ±0,7 / ±0,7 m | ±0,8 / ±1,2 m | ±1,0 / ±1,9 m | ±1,8 / ±2,3 m |
 
 No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida nos outros rios.
 
-**Onde a margem não basta:** numa cheia como a de maio de 2024 o erro fora do leito passou da margem em 1 de cada 3 horas
+**Onde a margem não basta:** numa cheia como a de maio de 2024 o erro fora do leito passou da margem em 3 de cada 10 horas
 medidas (até 6,9 m em Estrela). No baixo Caí, com o rio subindo rápido, o mapa tende a mostrar água a mais, porque a onda
-ainda não chegou a Montenegro: na cheia de setembro de 2026 a margem cobriu 6 de cada 10 horas ali.
+ainda não chegou a Montenegro: na cheia de setembro de 2026, fora do leito e com onda, a margem cobriu 6 de cada 10 horas.
 
 Conferências feitas:
 - **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 79% das marcas
