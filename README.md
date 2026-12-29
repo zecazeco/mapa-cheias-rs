@@ -79,10 +79,10 @@ A cada 15 minutos:
    precisa subir para chegar até ele **pelo caminho do rio** (uma baixada isolada atrás de um morro não enche só porque
    está baixa). O "rio de sempre" é a água permanente do ESA WorldCover ligada à linha do rio. Na rodada, alaga o
    bloco onde o nível do rio passa dessa altura.
-6. **Leito.** O leito vai até a **cheia comum, mas nunca acima da cota oficial de inundação** da régua. Cheia comum é o nível que cada régua atinge em 2 de cada 3 anos, calculado na série
-   histórica da ANA (várias réguas têm mais de 70 anos de dados). A água que sobe dentro do leito conta como
-   normal. Só em Montenegro (6,00 m) e em Barca do Caí (10,50 m) a cota oficial fica abaixo da cheia comum (6,82 e 10,98 m). Onde a
-   cota oficial é mais alta, o mapa mostra alagado antes dela: é o rio saindo para a várzea, ainda sem dano na cidade.
+6. **Leito.** O leito é a **calha do rio**: os blocos por onde passa a linha do rio (OpenStreetMap) ou a água permanente
+   dele, vista por satélite (ESA WorldCover). A regra é a mesma em todos os rios. Fora da calha, a água conta como
+   alagado, também na várzea, que em alguns lugares enche várias vezes por ano. Por isso o mapa pode mostrar alagado
+   bem antes da cota oficial de inundação da régua, que marca o primeiro dano na cidade.
 7. **Diques e afluentes.** Áreas protegidas por diques (pôlderes) ficam secas enquanto o rio não passa do nível em que
    elas alagaram em 2024; se alagam, continuam alagadas. Nos afluentes, a água do rio principal entra pelo vale até o
    nível do rio (remanso).
@@ -98,7 +98,7 @@ com a onda da cheia: na tabela, **sem onda / com onda** no trecho. Há onda quan
 passou o tempo que a cheia leva até a régua de baixo, medido nas cheias (1 a 5 h no vale do Taquari, 14 h de Barca do Caí a
 Montenegro):
 
-| Rio | baixo | médio | cheio, no leito | fora do leito |
+| Rio | baixo | médio | cheio | acima da cheia comum |
 |---|---|---|---|---|
 | Taquari | ±0,6 / ±0,5 m | ±0,6 / ±0,5 m | ±0,8 / ±1,0 m | ±1,8 / ±2,2 m |
 | Caí acima de Barca | ±0,7 / ±0,7 m | ±0,8 / ±0,8 m | ±1,0 / ±0,8 m | ±1,6 / ±1,6 m |
@@ -106,15 +106,16 @@ Montenegro):
 | Delta do Jacuí e Guaíba | ±0,6 / ±0,6 m | ±0,5 / ±0,8 m | ±0,5 / ±0,5 m | ±0,5 / ±0,5 m |
 | Sinos acima de Campo Bom | ±0,7 / ±0,7 m | ±0,8 / ±1,2 m | ±1,0 / ±1,8 m | ±1,8 / ±2,3 m |
 
+Cheia comum é o nível que a régua atinge em 2 de cada 3 anos (série histórica da ANA), nunca acima da cota oficial de inundação.
 No Sinos acima de Campo Bom não há régua no meio para medir; usa-se a maior margem medida nos outros rios.
 
 **Com réguas paradas:** o trecho entre duas réguas lendo, com outras paradas no meio, usa o erro medido tirando esse mesmo grupo de
 réguas, se for maior que o da tabela. No Taquari, com quatro réguas paradas, a margem passou de cobrir 77% para 96% das horas
-medidas (50% para 88% na cheia de maio de 2024), e fora do leito chega a ±2,8 a 4,9 m. No Caí acima de Barca ainda há poucas medidas para isso.
+medidas (50% para 88% na cheia de maio de 2024), e acima da cheia comum chega a ±2,8 a 4,9 m. No Caí acima de Barca ainda há poucas medidas para isso.
 
-**Onde a margem não basta:** numa cheia como a de maio de 2024 o erro fora do leito passou da margem em 3 de cada 10 horas
+**Onde a margem não basta:** numa cheia como a de maio de 2024 o erro acima da cheia comum passou da margem em 3 de cada 10 horas
 medidas (até 6,9 m em Estrela). No baixo Caí, com o rio subindo rápido, o mapa tende a mostrar água a mais, porque a onda
-ainda não chegou a Montenegro: na cheia de setembro de 2026, fora do leito e com onda, a margem cobriu 6 de cada 10 horas.
+ainda não chegou a Montenegro: na cheia de setembro de 2026, acima da cheia comum e com onda, a margem cobriu 6 de cada 10 horas.
 
 Conferências feitas:
 - **Cheia de maio de 2024:** manchas da UFRGS/IPH e marcas de cheia niveladas pelo SGB. No Taquari, 79% das marcas
