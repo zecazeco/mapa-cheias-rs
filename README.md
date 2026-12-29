@@ -83,6 +83,9 @@ A cada 15 minutos:
    dele, vista por satélite (ESA WorldCover). A regra é a mesma em todos os rios. Fora da calha, a água conta como
    alagado, também na várzea, que em alguns lugares enche várias vezes por ano. Por isso o mapa pode mostrar alagado
    bem antes da cota oficial de inundação da régua, que marca o primeiro dano na cidade.
+   Onde imagens de satélite (Sentinel-2, 116 datas de maio de 2024 a dezembro de 2026) já mostraram o bloco seco com o
+   rio mais alto, ele só alaga acima desse nível: ali um dique, um aterro ou uma estrada segura a água. A medida não vale
+   na mata nem perto de prédios, onde o satélite não vê a água no chão.
 7. **Diques e afluentes.** Áreas protegidas por diques (pôlderes) ficam secas enquanto o rio não passa do nível em que
    elas alagaram em 2024; se alagam, continuam alagadas. Nos afluentes, a água do rio principal entra pelo vale até o
    nível do rio (remanso).

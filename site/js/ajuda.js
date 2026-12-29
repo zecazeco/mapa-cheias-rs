@@ -41,6 +41,9 @@ ${it('#e8c547', '<b>Incerteza</b>: pode alagar ou não, conforme a margem de err
 <p>O <b>leito</b> é a calha do rio: os blocos por onde passa a linha do rio ou a água permanente dele, vista por satélite. Fora
 dela, a água conta como alagado, também na várzea, que em alguns lugares enche várias vezes por ano. Por isso o mapa pode
 mostrar alagado bem antes da cota oficial de inundação da régua, que marca o primeiro dano na cidade.</p>
+<p>Onde o satélite já mostrou o lugar <b>seco com o rio mais alto</b>, a água só aparece no mapa quando o rio passa daquele
+nível: ali algo segura a água, como um dique, um aterro ou uma estrada. A medida usa imagens de maio de 2024 em diante e não vale na mata nem
+perto de prédios, onde o satélite não vê a água no chão.</p>
 
 <h3>Réguas</h3>
 <p>A etiqueta mostra a leitura em metros. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>há 2 h</b>:
