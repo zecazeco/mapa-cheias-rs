@@ -1,8 +1,9 @@
 const D = window.__D || JSON.parse(document.getElementById('dados').textContent);
-{ const A = window.__A || JSON.parse(document.getElementById('agora').textContent), k = A.teste || 'agora';
+function guardarRodada(A) { const k = A.teste || 'agora';
   D.teste = A.teste; D.calculado = A.calculado; D.ana = A.ana; D.momentos = { [k]: A.carimbo }; D.reguas = { [k]: A.reguas };
   D.mancha = { u: A.u, mancha: A.mancha, ha: A.ha }; D.trechos = A.trechos;
   for (const h of D.hex) { const a = A.hex[h.h]; h.dom = a ? a[0] : 0; h.m = { [k]: a ? [a[1], 0, a[2]] : [0, 0, 0] }; h.fr = a ? [a[3], a[3]] : [0, 0]; } }
+guardarRodada(window.__A || JSON.parse(document.getElementById('agora').textContent));
 const LINK_3D = D.link_3d || 'prototipo_aproximar.html';
 performance.mark('json');
 const Q = new URLSearchParams(location.search);
@@ -29,16 +30,19 @@ const F8 = D.f8 || [];
 for (const f of F8) { f.lon = f[0] / 1e5; f.lat = f[1] / 1e5; const v = f[2]; f.pts = []; for (let i = 0; i < v.length; i += 2) f.pts.push([f.lon + v[i] / 1e5, f.lat + v[i + 1] / 1e5]); }
 D.hex.forEach((h, i) => { h.i = i; if (typeof h.v[0] === 'number') { const v = h.v; h.v = []; for (let k = 0; k < v.length; k += 2) h.v.push([+(h.lon + v[k] / 1e4).toFixed(4), +(h.lat + v[k + 1] / 1e4).toFixed(4)]); } });
 const GJ_HEX = fc(D.hex.map(h => ({ type: 'Feature', id: h.i, properties: { ...estiloHex(h), dado: comDado(h) ? 1 : 0 }, geometry: { type: 'Polygon', coordinates: [anel(h.v)] } })));
-const MANCHA = D.mancha || null;
+let MANCHA = D.mancha || null;
 const GJ_F8 = fc(F8.map((f, i) => ({ type: 'Feature', id: i, properties: { ...estiloFilho(f), p: f[F_3D] ? 1 : 0 }, geometry: { type: 'Polygon', coordinates: [anel(f.pts)] } })));
 const PERTO = [['#4d9be0', 'Normal', 'rio no leito'], [ALERTA[3][1], 'Alagado', 'água fora do leito, mesmo descontando a margem de erro'],
   [ALERTA[1][1], 'Incerteza', 'pode alagar ou não (margem de erro' + (MANCHA ? ` ±${MANCHA.u.toFixed(1).replace('.', ',')} m` : '') + ')']];
+const textoMargem = () => { PERTO[2][2] = 'pode alagar ou não (margem de erro' + (MANCHA ? ` ±${MANCHA.u.toFixed(1).replace('.', ',')} m` : '') + ')'; };
+textoMargem();
 const COR_MANCHA = ['match', ['get', 'c'], 1, PERTO[0][0], 2, PERTO[1][0], PERTO[2][0]];
 const GJ_MASC = fc([{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-179, -85], [179, -85], [179, 85], [-179, 85], [-179, -85]], ...D.contorno.map(anel)] } }]);
 const GJ_CONT = fc(D.contorno.map(c => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: anel(c) } })));
 const GJ_RIOS = fc(D.rios.filter(r => r.p.length > 1).map(r => ({ type: 'Feature', properties: { w: Math.max(0.35, Math.min(3, Math.log10(r.a) - 2.6)) }, geometry: { type: 'LineString', coordinates: r.p } })));
 function corRegua(r) { if (r.niv === null) return '#6b7785'; return COTA[(r.nc ?? -1) + 1][1]; }
-const GJ_REG = fc(D.reguas[mom].map(r => ({ type: 'Feature', properties: { cor: corRegua(r) }, geometry: { type: 'Point', coordinates: [r.lon, r.lat] } })));
+const gjReguas = () => fc(D.reguas[mom].map(r => ({ type: 'Feature', properties: { cor: corRegua(r) }, geometry: { type: 'Point', coordinates: [r.lon, r.lat] } })));
+const GJ_REG = gjReguas();
 let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
 for (const h of D.hex) { x0 = Math.min(x0, h.lon); x1 = Math.max(x1, h.lon); y0 = Math.min(y0, h.lat); y1 = Math.max(y1, h.lat); }
 const RS = [[x0, y0], [x1, y1]];
@@ -286,23 +290,61 @@ sugest.addEventListener('mousedown', e => e.preventDefault());   // não perde o
 sugest.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) irPara(achadas[+b.dataset.i]); });
 function redimensionar() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; rot.width = W * DPR; rot.height = H * DPR; rot.style.width = W + 'px'; rot.style.height = H + 'px'; miniBase = null; miniR = null; posZoom(); rotulos(); }
 addEventListener('resize', redimensionar);
-{ const calc = D.calculado || D.ref, e = document.getElementById('momento');
+function mostrarHora() { const calc = D.calculado || D.ref, e = document.getElementById('momento');
   const dt = calc ? `${calc.slice(8, 10)}/${calc.slice(5, 7)}/${calc.slice(0, 4)} ${calc.slice(11, 16)}` : '?';
   if (D.teste) { e.classList.add('sim'); e.textContent = `SIMULAÇÃO · cheia de maio/2024 · dados de ${dt}, não é agora`; }
   else e.textContent = `Dados de ${dt}`; }
-{ const calc = D.calculado || D.ref, velho = !D.teste && calc && Date.now() - Date.parse(calc.replace(' ', 'T') + '-03:00') > 30 * 60e3;
-  if ((velho || Q.get('parado')) && calc) { const e = document.getElementById('parado'); e.style.display = 'block';
-    e.textContent = `Mapa sem atualizar desde ${calc.slice(8, 10)}/${calc.slice(5, 7)} ${calc.slice(11, 16)}`; }
-  else if (D.ana && D.ana.pedidos && !D.ana.ok && !D.teste) { const e = document.getElementById('parado'), u = D.ana.ultima; e.style.display = 'block';
+function mostrarAviso() { const calc = D.calculado || D.ref, e = document.getElementById('parado');
+  const velho = !D.teste && calc && Date.now() - Date.parse(calc.replace(' ', 'T') + '-03:00') > 30 * 60e3;
+  let txt = '';
+  if ((velho || Q.get('parado')) && calc) txt = `Mapa sem atualizar desde ${calc.slice(8, 10)}/${calc.slice(5, 7)} ${calc.slice(11, 16)}`;
+  else if (D.ana && D.ana.pedidos && !D.ana.ok && !D.teste) { const u = D.ana.ultima;
     const desde = u ? ` desde ${u.slice(8, 10)}/${u.slice(5, 7)} ${u.slice(11, 16)}` : '';
     const outras = [...new Set(Object.values(D.ana.outra_fonte || {}))].map(f => f === 'SGB' ? 'do SGB' : `da ${f}`).sort().reverse().join(' e ');
-    e.textContent = outras ? `A ANA não responde${desde}: leituras vindas ${outras}` : D.ana.guardadas.length ? `A ANA não responde${desde}: mapa com as últimas leituras, de até 3 h` : `A ANA não responde${desde}: sem leitura recente das réguas`; } }
+    txt = outras ? `A ANA não responde${desde}: leituras vindas ${outras}` : D.ana.guardadas.length ? `A ANA não responde${desde}: mapa com as últimas leituras, de até 3 h` : `A ANA não responde${desde}: sem leitura recente das réguas`; }
+  e.textContent = txt; e.style.display = txt ? 'block' : 'none'; }
+mostrarHora(); mostrarAviso();
 const legendaPerto = () => `<div class="legenda"><div class="itens" style="grid-template-columns:1fr">${PERTO.map(([c, n, d]) => `<div><i style="background:${c}"></i><b>${n}</b> <span>${d}</span></div>`).join('')}</div></div>`;
 let pertoAgora = null;
 function painel() { const p = map.getZoom() >= Z_DET; if (p === pertoAgora) return; pertoAgora = p;
   document.getElementById('stats').style.display = p ? 'none' : ''; corpo.innerHTML = p ? legendaPerto() : legenda(); posZoom(); }
 map.on('zoom', painel);
 atribuicao(); atualizarStats(); painel(); redimensionar();
+function trocarRodada(A) {
+  guardarRodada(A); MANCHA = D.mancha; textoMargem();
+  for (const h of D.hex) Object.assign(GJ_HEX.features[h.i].properties, estiloHex(h));
+  map.getSource('hex').setData(GJ_HEX); map.getSource('mancha').setData(MANCHA.mancha); map.getSource('reg').setData(gjReguas());
+  miniBase = null; dicaEl.style.display = 'none';
+  mostrarHora(); mostrarAviso(); atualizarStats(); pertoAgora = null; painel(); aoMover();
+}
+const VERSOES = [...document.scripts].flatMap(s => [...(s.src + s.textContent).matchAll(/\?v=(\w+)/g)].map(m => m[1]));
+async function mudouVersao() {
+  try {
+    const r = await fetch('index.html', { cache: 'no-cache', signal: AbortSignal.timeout(30e3) }), h = r.ok ? await r.text() : '';
+    const nova = (h.match(/js\/mapa\.js\?v=(\w+)/) || [])[1];
+    if (!nova || VERSOES.every(v => h.includes('?v=' + v)) || document.body.classList.contains('buscando') || sessionStorage.getItem('versao') === nova) return false;
+    sessionStorage.setItem('versao', nova); return true;
+  } catch (e) { return false; }
+}
+let ultimaBusca = Date.now(), buscando = false;
+async function buscarRodada() {
+  if (buscando || document.hidden || D.teste || !window.__A) return;
+  buscando = true; ultimaBusca = Date.now();
+  try {
+    const r = await fetch('dados/agora.json', { cache: 'no-cache', signal: AbortSignal.timeout(30e3) });
+    const A = r.ok ? await r.json() : null;
+    if (A && !A.teste && A.calculado > D.calculado && A.reguas && A.hex && A.mancha) {
+      if (await mudouVersao()) { location.reload(); return; }
+      trocarRodada(A);
+    }
+  } catch (e) { /* sem rede ou resposta cortada: fica a rodada que está na tela; o aviso cuida do resto */ }
+  finally { buscando = false; }
+}
+map.once('load', () => {
+  setInterval(buscarRodada, 120e3); setInterval(mostrarAviso, 60e3);
+  const voltou = () => { if (document.hidden) return; mostrarAviso(); if (Date.now() - ultimaBusca > 20e3) buscarRodada(); };
+  document.addEventListener('visibilitychange', voltou); addEventListener('online', voltou); addEventListener('pageshow', voltou);
+});
 map.once('load', () => {
   performance.mark('load');
   const h = Q.get('foco') && D.hex.find(h => h.h === Q.get('foco'));

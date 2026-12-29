@@ -55,7 +55,8 @@ ela não entrega são buscadas em outra fonte, também por até 3 minutos: no si
 É sempre a mesma régua, com o mesmo zero, nunca uma vizinha. Se ninguém responde, vale a última leitura, de até 3 h; depois
 disso a régua fica sem leitura. Quando a ANA não responde nenhuma régua, uma faixa no alto avisa.</p>
 <p>As caixas do painel contam as réguas lendo, as áreas com o rio normal e alagadas, e a área alagada além do leito
-(1 km² = 100 hectares). No topo fica a hora dos dados; se o mapa parar de atualizar, uma faixa avisa desde quando.</p>
+(1 km² = 100 hectares). No topo fica a hora dos dados. A página aberta se atualiza sozinha
+quando sai um mapa novo; se o mapa parar de atualizar, uma faixa avisa desde quando.</p>
 
 <h3>Como é calculado</h3>
 <p>Cada leitura vira metros acima do nível do mar (referencial oficial de Imbituba) com o zero oficial da régua. Entre

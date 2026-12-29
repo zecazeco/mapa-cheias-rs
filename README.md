@@ -47,7 +47,8 @@ há horas com o rio alto, nível fora de tudo o que a régua já mediu). A cor d
 oficiais** da régua: verde abaixo da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não
 há cota oficial.
 
-No topo fica a hora dos dados. Se o mapa parar de atualizar, uma faixa avisa desde quando.
+No topo fica a hora dos dados. A página aberta se atualiza sozinha: a cada 2 minutos ela confere se saiu um mapa novo e, se
+saiu, troca os dados sem sair do lugar. Se o mapa parar de atualizar, uma faixa avisa desde quando.
 
 ## Como é calculado
 
