@@ -47,9 +47,13 @@ perto de prédios, onde o satélite não vê a água no chão.</p>
 
 <h3>Réguas</h3>
 <p>A etiqueta mostra a leitura em metros. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>há 2 h</b>:
-a idade da leitura (quando a ANA não responde, o mapa usa as últimas leituras, de até 3 h, e avisa no alto). <b>⚠</b>: leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio
+a idade da leitura. <b>ANA</b>, <b>SGB</b> ou <b>Defesa Civil</b>: de onde veio a leitura. <b>⚠</b>: leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio
 alto, nível fora de tudo o que a régua já mediu). A cor compara o nível com as <b>cotas oficiais</b> da régua: verde abaixo
 da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não há cota oficial.</p>
+<p><b>De onde vêm as leituras.</b> A cada 15 minutos o mapa pede todas as réguas à ANA e insiste por até 3 minutos. As que
+ela não entrega são buscadas em outra fonte, também por até 3 minutos: no sistema de alerta do SGB ou na rede da Defesa Civil.
+É sempre a mesma régua, com o mesmo zero, nunca uma vizinha. Se ninguém responde, vale a última leitura, de até 3 h; depois
+disso a régua fica sem leitura. Quando a ANA não responde nenhuma régua, uma faixa no alto avisa.</p>
 <p>As caixas do painel contam as réguas lendo, as áreas com o rio normal e alagadas, e a área alagada além do leito
 (1 km² = 100 hectares). No topo fica a hora dos dados; se o mapa parar de atualizar, uma faixa avisa desde quando.</p>
 
@@ -80,7 +84,7 @@ tem 0,40 m a mais, provisório, porque a régua lê abaixo da água; o nível em
 está no <a href="https://github.com/zecazeco/mapa-cheias-rs#ajustes-em-uso" target="_blank" rel="noopener">repositório do mapa</a>.</p>
 
 <h3>De onde vêm os dados</h3>
-<p>Réguas: ANA (telemetria e séries históricas) e Defesa Civil do RS. Zeros e cotas das réguas: SGB e Governo do RS.
+<p>Réguas: ANA (telemetria e séries históricas), SGB (sistema de alerta) e Defesa Civil do RS. Zeros e cotas das réguas: SGB e Governo do RS.
 Relevo: FABDEM e Copernicus DEM. Água permanente e cidades: ESA WorldCover. Satélites: SWOT, ICESat-2, Sentinel e Landsat.
 Rios: © colaboradores do OpenStreetMap. Cheias de 2023 e 2024: UFRGS/IPH. Municípios: IBGE. Imagem de fundo: Esri e NASA.</p>
 <p>Mais detalhes no <a href="https://github.com/zecazeco/mapa-cheias-rs#readme" target="_blank" rel="noopener">repositório do mapa</a>.</p>

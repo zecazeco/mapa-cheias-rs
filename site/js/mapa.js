@@ -10,7 +10,6 @@ const ALERTA = [["Normal","#9aa7b3","menos de 1 ha alagado"],["Água rasa","#e8c
 const COTA = [["sem cota oficial","#cfd8e0"],["abaixo da atenção","#5fbf7a"],["atenção","#e8c547"],["alerta","#f08a3c"],["inundação","#d63a2f"]];
 const LAT0 = -30, K = Math.cos(LAT0 * Math.PI / 180);
 const px = lon => (lon + 53) * K, py = lat => -(lat - LAT0);   // só para o minimapa
-
 const mom = D.teste || Object.keys(D.momentos)[0];
 const Z_DET = D.z_detalhe || 10;
 const comDado = h => h.dom >= 50;
@@ -43,7 +42,6 @@ const GJ_REG = fc(D.reguas[mom].map(r => ({ type: 'Feature', properties: { cor: 
 let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
 for (const h of D.hex) { x0 = Math.min(x0, h.lon); x1 = Math.max(x1, h.lon); y0 = Math.min(y0, h.lat); y1 = Math.max(y1, h.lat); }
 const RS = [[x0, y0], [x1, y1]];
-
 const SAT = {
   esri: { n: 'Imagem © Esri, Maxar, Earthstar Geographics', maxzoom: 19,
     tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] },
@@ -55,12 +53,10 @@ const fonteSat = (f, t) => ({ type: 'raster', tiles: SAT[f].tiles, tileSize: t, 
 const camadasSat = () => [{ id: 'satL', type: 'raster', source: 'satL', maxzoom: Z_PERTO, paint: { 'raster-saturation': -0.2, 'raster-fade-duration': 0 } },
   { id: 'sat', type: 'raster', source: 'sat', minzoom: Z_PERTO, paint: { 'raster-saturation': -0.2, 'raster-fade-duration': 0 } }];
 function atribuicao() { document.getElementById('atrib').textContent = SAT[fonte].n; }
-
 function hachura() { const t = document.createElement('canvas'); t.width = t.height = 16; const x = t.getContext('2d');
   x.fillStyle = '#4a5866'; x.fillRect(0, 0, 16, 16); x.strokeStyle = '#8a97a4'; x.lineWidth = 4;
   x.beginPath(); x.moveTo(-4, 20); x.lineTo(20, -4); x.moveTo(12, 20); x.lineTo(20, 12); x.moveTo(-4, 4); x.lineTo(4, -4); x.stroke();
   return x.getImageData(0, 0, 16, 16); }
-
 performance.mark('geo');
 const map = new maplibregl.Map({
   pixelRatio: Math.min(window.devicePixelRatio || 1, +(Q.get('dpr') || 1.5)), fadeDuration: 0,
@@ -96,7 +92,6 @@ const map = new maplibregl.Map({
 });
 map.touchZoomRotate.disableRotation();
 map.addImage('hachura', hachura());
-
 map.on('error', e => {
   if (e.sourceId !== 'sat' && e.sourceId !== 'satL') { console.error(e.error || e); return; }
   if (fonte !== 'esri' || ++falhas < 3) return;
@@ -108,7 +103,6 @@ function trocarFundo(f) {
   map.addSource('satL', fonteSat(f, 512)); map.addSource('sat', fonteSat(f, 256));
   for (const l of camadasSat()) map.addLayer(l, 'masc');
 }
-
 const rot = document.getElementById('rot'), ctx = rot.getContext('2d');
 let W = 0, H = 0, DPR = 1;
 const escala = () => 512 * 2 ** map.getZoom() / 360 / K;   // mesma escala da versão anterior (px por grau de latitude)
@@ -138,7 +132,7 @@ function etiquetasReguas(s, cidades = []) {
   for (const r of D.reguas[mom]) {
     const { x, y } = map.project([r.lon, r.lat]); if (x < -10 || x > W || y < 0 || y > H) continue;
     const num = r.niv === null ? 'sem leitura' : (r.leit === null ? `≈${r.niv.toFixed(1).replace('.', ',')} m*` : `${dec2(r.leit)} m`)
-      + (r.nc >= 1 ? ` · ${COTA[r.nc + 1][0]}` : '') + (r.id >= 0.5 ? ` · há ${r.id < 1 ? Math.round(r.id * 60) + ' min' : r.id.toFixed(0).replace('.', ',') + ' h'}` : '') + (r.al ? ' ⚠' : ''), nome = r.n.replace(' (DCRS)', '');
+      + (r.nc >= 1 ? ` · ${COTA[r.nc + 1][0]}` : '') + (r.id >= 0.5 ? ` · há ${r.id < 1 ? Math.round(r.id * 60) + ' min' : r.id.toFixed(0).replace('.', ',') + ' h'}` : '') + (r.leit !== null && r.fo ? ` · ${r.fo}` : '') + (r.al ? ' ⚠' : ''), nome = r.n.replace(' (DCRS)', '');
     const w1 = ctx.measureText(num).width + 12, wn = s >= 400 ? ctx.measureText(nome).width + 12 : 0, by = y - h / 2;
     let bx = null, w2 = 0;
     for (const [lado, ww] of [[1, wn], [-1, wn], [1, 0], [-1, 0]]) {
@@ -156,7 +150,6 @@ function etiquetasReguas(s, cidades = []) {
 }
 const aoMover = () => { rotulos(); if (innerWidth >= 900) desenharMini(); };
 map.on('move', aoMover); map.on('load', aoMover);
-
 const MED = window.__medidas = { quadros: [], blocos: 0, kb: 0 };
 map.on('sourcedata', e => { for (const f of ['hex', 'satL']) if (e.sourceId === f && !performance.getEntriesByName('f_' + f).length && map.getSource(f) && map.isSourceLoaded(f)) performance.mark('f_' + f); });
 map.once('load', () => { for (const l of (Q.get('ocultar') || '').split(',').concat(Q.get('sat') === '0' ? ['sat', 'satL'] : [])) if (l && map.getLayer(l)) map.setLayoutProperty(l, 'visibility', 'none'); });
@@ -171,7 +164,6 @@ function tempos() {
 }
 if (Q.get('medir')) { const e = document.createElement('div'); e.className = 'medir'; document.body.appendChild(e);
   setInterval(() => { const t = tempos(); e.innerHTML = `arquivo ${t.arquivo} ms · MapLibre ${t.maplibre} · dados ${t.dados} · preparo ${t.preparo} · mapa ${t.mapa} · <b>pronto ${t.pronto} ms</b><br>blocos de imagem ${t.blocos} · quadro ao mexer: mediana ${t.quadro_med} ms, pior 5% ${t.quadro_p95} ms`; }, 500); }
-
 const mv = document.getElementById('mini'), mx = mv.getContext('2d');
 let miniBase = null, miniR = null;
 function desenharMini() {
@@ -188,7 +180,6 @@ function desenharMini() {
   const B = map.getBounds(), qx = px(B.getWest()), qy = py(B.getNorth());
   mx.strokeStyle = '#d8b25a'; mx.lineWidth = 1.2; mx.strokeRect(ox + (qx - a) * s, oy + (qy - c) * s, (px(B.getEast()) - qx) * s, (py(B.getSouth()) - qy) * s);
 }
-
 const folha = document.getElementById('folha'), corpo = document.getElementById('corpo');
 const folhaAltura = () => folha.getBoundingClientRect().height || 120;
 function posZoom() { const z = document.getElementById('zoomb'), h = folhaAltura(), at = document.getElementById('atrib'), larga = innerWidth >= 900;
@@ -208,7 +199,6 @@ function legenda() {
   const it = (cor, n, d) => `<div><i style="background:${cor}"></i><b>${n}</b> <span>${d}</span></div>`;
   return `<div class="legenda"><div class="itens">${DUAS.map(a => it(a[1], a[0], a[2])).join('')}${it('repeating-linear-gradient(135deg,#8a97a4 0 2px,#4a5866 2px 5px)', 'Sem leitura recente', 'régua parada há mais de 3 h')}</div></div>`;
 }
-
 function margens(extra = 0) {
   const larga = innerWidth >= 900, t = larga ? 64 : 96, b = folhaAltura() + (larga ? 24 : 0), ex = innerWidth * extra, ey = (innerHeight - t - b) * extra;
   return { top: t + ey, bottom: b + ey, left: 10 + ex, right: 10 + ex };
@@ -296,7 +286,6 @@ sugest.addEventListener('mousedown', e => e.preventDefault());   // não perde o
 sugest.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) irPara(achadas[+b.dataset.i]); });
 function redimensionar() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; rot.width = W * DPR; rot.height = H * DPR; rot.style.width = W + 'px'; rot.style.height = H + 'px'; miniBase = null; miniR = null; posZoom(); rotulos(); }
 addEventListener('resize', redimensionar);
-
 { const calc = D.calculado || D.ref, e = document.getElementById('momento');
   const dt = calc ? `${calc.slice(8, 10)}/${calc.slice(5, 7)}/${calc.slice(0, 4)} ${calc.slice(11, 16)}` : '?';
   if (D.teste) { e.classList.add('sim'); e.textContent = `SIMULAÇÃO · cheia de maio/2024 · dados de ${dt}, não é agora`; }
@@ -306,7 +295,8 @@ addEventListener('resize', redimensionar);
     e.textContent = `Mapa sem atualizar desde ${calc.slice(8, 10)}/${calc.slice(5, 7)} ${calc.slice(11, 16)}`; }
   else if (D.ana && D.ana.pedidos && !D.ana.ok && !D.teste) { const e = document.getElementById('parado'), u = D.ana.ultima; e.style.display = 'block';
     const desde = u ? ` desde ${u.slice(8, 10)}/${u.slice(5, 7)} ${u.slice(11, 16)}` : '';
-    e.textContent = D.ana.guardadas.length ? `A ANA não responde${desde}: mapa com as últimas leituras, de até 3 h` : `A ANA não responde${desde}: sem leitura recente das réguas`; } }
+    const outras = [...new Set(Object.values(D.ana.outra_fonte || {}))].map(f => f === 'SGB' ? 'do SGB' : `da ${f}`).sort().reverse().join(' e ');
+    e.textContent = outras ? `A ANA não responde${desde}: leituras vindas ${outras}` : D.ana.guardadas.length ? `A ANA não responde${desde}: mapa com as últimas leituras, de até 3 h` : `A ANA não responde${desde}: sem leitura recente das réguas`; } }
 const legendaPerto = () => `<div class="legenda"><div class="itens" style="grid-template-columns:1fr">${PERTO.map(([c, n, d]) => `<div><i style="background:${c}"></i><b>${n}</b> <span>${d}</span></div>`).join('')}</div></div>`;
 let pertoAgora = null;
 function painel() { const p = map.getZoom() >= Z_DET; if (p === pertoAgora) return; pertoAgora = p;

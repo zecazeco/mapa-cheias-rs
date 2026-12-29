@@ -41,8 +41,8 @@ ou da literatura, e nada é ajustado só para "fechar" com uma cheia conhecida. 
 | Amarelo (**Incerteza**) | pode alagar ou não, conforme a margem de erro |
 
 **Réguas:** a etiqueta mostra a leitura em metros. "≈" quer dizer que a régua parou e o nível foi estimado pelas
-vizinhas; "há 2 h" é a idade da leitura (quando a ANA não responde, valem as últimas leituras, de até 3 h, e uma faixa
-avisa no alto; numa subida rápida, uma leitura de 3 h pode estar 2 a 3 m abaixo do rio); ⚠ marca uma leitura que pede conferência (salto que o rio não faz, valor parado
+vizinhas; "há 2 h" é a idade da leitura; **ANA**, **SGB** ou **Defesa Civil** é de onde ela veio (quando a ANA não responde, uma faixa
+avisa no alto; se ninguém responde, valem as últimas leituras, de até 3 h; numa subida rápida, uma leitura de 3 h pode estar 2 a 3 m abaixo do rio); ⚠ marca uma leitura que pede conferência (salto que o rio não faz, valor parado
 há horas com o rio alto, nível fora de tudo o que a régua já mediu). A cor da etiqueta compara o nível com as **cotas
 oficiais** da régua: verde abaixo da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não
 há cota oficial.
@@ -53,8 +53,13 @@ No topo fica a hora dos dados. Se o mapa parar de atualizar, uma faixa avisa des
 
 A cada 15 minutos:
 
-1. **Leitura das réguas.** Cerca de 30 réguas da ANA e da Defesa Civil do RS, lidas na telemetria da ANA (dado a cada
-   15 min). Cada leitura vira **metros acima do nível do mar** (referencial oficial de Imbituba) com o zero nivelado
+1. **Leitura das réguas.** Cerca de 30 réguas do SGB/ANA e da Defesa Civil do RS, com dado a cada 15 min, nesta ordem:
+   - **ANA**, com novas tentativas por até 3 minutos;
+   - as réguas que ela não entregou, no **sistema de alerta do SGB** ou na **rede da Defesa Civil**, por até 3 minutos:
+     sempre a mesma régua, com o mesmo zero, nunca uma vizinha;
+   - se ninguém respondeu, a **última leitura guardada**, de até 3 h; depois disso, a régua fica sem leitura.
+
+   A etiqueta da régua diz de onde veio a leitura. Cada leitura vira **metros acima do nível do mar** (referencial oficial de Imbituba) com o zero nivelado
    oficial de cada régua (SGB/ANA). As réguas da Defesa Civil no Delta e no Guaíba ainda não têm zero oficial: o zero
    foi estimado pelo satélite SWOT e é provisório (±0,1 m). Uma régua fora da linha do rio entra no cálculo
    se estiver ligada a ela por água permanente (ESA WorldCover): no Guaíba, Barra do Ribeiro entra; Itapuã e Eldorado
@@ -169,8 +174,8 @@ ajustes:
 
 | Dado | Fonte |
 |---|---|
-| Nível das réguas (tempo real e séries históricas) | ANA: telemetria e HidroWeb |
-| Réguas da Defesa Civil | Defesa Civil do RS (pela telemetria da ANA) |
+| Nível das réguas (tempo real e séries históricas) | ANA (telemetria e HidroWeb); se ela não responde, sistema de alerta do SGB |
+| Réguas da Defesa Civil | Defesa Civil do RS (pela telemetria da ANA ou, se ela não responde, direto da rede da Defesa Civil) |
 | Zeros das réguas, cotas de atenção, alerta e inundação, marcas de 2024 | SGB (Serviço Geológico do Brasil) e Governo do RS |
 | Relevo | FABDEM (Universidade de Bristol / Fathom, CC BY-NC-SA 4.0) e Copernicus DEM |
 | Água permanente e áreas urbanas | ESA WorldCover 2021 (CC BY 4.0) |
