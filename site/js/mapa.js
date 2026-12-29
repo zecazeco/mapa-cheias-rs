@@ -7,7 +7,7 @@ guardarRodada(window.__A || JSON.parse(document.getElementById('agora').textCont
 const LINK_3D = D.link_3d || 'prototipo_aproximar.html';
 performance.mark('json');
 const Q = new URLSearchParams(location.search);
-const ALERTA = [["Normal","#9aa7b3","menos de 1 ha alagado"],["Água rasa","#e8c547","até 0,5 m de fundo"],["Água perigosa","#f08a3c","de 0,5 a 1,5 m"],["Água funda","#d63a2f","mais de 1,5 m"]];
+const ALERTA = [["Normal","#9aa7b3","menos de 5 ha alagados"],["Água rasa","#e8c547","até 0,5 m de fundo"],["Água perigosa","#f08a3c","de 0,5 a 1,5 m"],["Água funda","#d63a2f","mais de 1,5 m"]];
 const COTA = [["sem cota oficial","#cfd8e0"],["abaixo da atenção","#5fbf7a"],["atenção","#e8c547"],["alerta","#f08a3c"],["inundação","#d63a2f"]];
 const LAT0 = -30, K = Math.cos(LAT0 * Math.PI / 180);
 const px = lon => (lon + 53) * K, py = lat => -(lat - LAT0);   // só para o minimapa
@@ -19,7 +19,7 @@ const F_DOM = 3, F_AL = 4, F_CL = 5, F_FR = 6, F_3D = 7;
 const parado = h => comDado(h) && (h.fr ? h.fr[FK] : 1) < FMIN, paradoF = f => f[F_CL] >= 0 && f[F_FR] && f[F_FR][FK] < FMIN;
 const OPAC = 0.8, ALFA = { normal: 0, sem: .5 * OPAC, parado: .8 * OPAC, cheia: .6 * OPAC };
 const COR_SEM = '#3a4652';
-const DUAS = [['Normal', '#8fd0ff', 'rio no leito (menos de 1 ha alagado)'], ['Alagado', ALERTA[3][1], 'água fora do leito']];
+const DUAS = [['Normal', '#8fd0ff', 'menos de 5 ha fora do leito'], ['Alagado', ALERTA[3][1], '5 ha ou mais fora do leito']];
 const estilo = (nv, par) => nv < 0 ? { cor: COR_SEM, alfa: ALFA.sem, pat: 0 } : par ? { cor: '#4a5866', alfa: ALFA.parado, pat: 1 }
   : nv > 0 ? { cor: DUAS[1][1], alfa: ALFA.cheia, pat: 0 } : { cor: DUAS[0][1], alfa: 0.18, pat: 0 };
 const estiloHex = h => estilo(comDado(h) ? h.m[mom][2] : -1, parado(h));

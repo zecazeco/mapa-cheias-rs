@@ -27,8 +27,8 @@ ou da literatura, e nada é ajustado só para "fechar" com uma cheia conhecida. 
 
 | Cor | Significado |
 |---|---|
-| Azul claro (**Normal**) | rio no leito: menos de 1 hectare com água além do leito |
-| Vermelho (**Alagado**) | água fora do leito |
+| Azul claro (**Normal**) | menos de 5 hectares com água fora do leito |
+| Vermelho (**Alagado**) | 5 hectares ou mais com água fora do leito (uns 7 campos de futebol); menos que isso só aparece de perto |
 | Hachurado (**Sem leitura recente**) | há régua no rio, mas ela e as vizinhas que a substituem estão sem dado há mais de 3 h |
 | Cinza escuro (**Sem dado**) | nenhum rio com régua passa por ali; o modelo não calcula |
 
@@ -89,6 +89,8 @@ A cada 15 minutos:
    dele, vista por satélite (ESA WorldCover). A regra é a mesma em todos os rios. Fora da calha, a água conta como
    alagado, também na várzea, que em alguns lugares enche várias vezes por ano. Por isso o mapa pode mostrar alagado
    bem antes da cota oficial de inundação da régua, que marca o primeiro dano na cidade.
+   O banhado do Gravataí, por exemplo, já tem água com o rio mais de 1 m abaixo da cota; ele chega a essa altura em uns
+   80 dias por ano.
    Onde imagens de satélite (Sentinel-2, 116 datas de maio de 2024 a dezembro de 2026) já mostraram o bloco seco com o
    rio mais alto, ele só alaga acima desse nível: ali um dique, um aterro ou uma estrada segura a água. A medida não vale
    na mata nem perto de prédios, onde o satélite não vê a água no chão.

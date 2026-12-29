@@ -28,8 +28,8 @@ Sinos e Gravataí, no Delta do Jacuí e no Guaíba. É refeito a cada 15 minutos
 <div class="av"><b>Não é alerta oficial.</b> Avisos e ordens de saída vêm da Defesa Civil. Em emergência ligue <b>199</b>.</div>
 
 <h3>De longe: áreas de ~36 km²</h3>
-${it('#8fd0ff', '<b>Normal</b>: rio no leito, menos de 1 hectare com água além do leito.')}
-${it('#d63a2f', '<b>Alagado</b>: água fora do leito.')}
+${it('#8fd0ff', '<b>Normal</b>: menos de 5 hectares com água fora do leito.')}
+${it('#d63a2f', '<b>Alagado</b>: 5 hectares ou mais com água fora do leito (uns 7 campos de futebol). Menos que isso só aparece de perto.')}
 ${it('repeating-linear-gradient(135deg,#8a97a4 0 2px,#4a5866 2px 5px)', '<b>Sem leitura recente</b>: há régua no rio, mas ela e as vizinhas que a substituem estão sem dado há mais de 3 h; a cor de antes já não vale.')}
 ${it('#3a4652', '<b>Sem dado</b>: nenhum rio com régua passa por ali.')}
 <p>Tocar numa área aproxima o mapa naquele ponto. A busca leva direto à cidade.</p>
@@ -40,7 +40,8 @@ ${it('#d63a2f', '<b>Alagado</b>: água fora do leito, mesmo descontando a margem
 ${it('#e8c547', '<b>Incerteza</b>: pode alagar ou não, conforme a margem de erro.')}
 <p>O <b>leito</b> é a calha do rio: os blocos por onde passa a linha do rio ou a água permanente dele, vista por satélite. Fora
 dela, a água conta como alagado, também na várzea, que em alguns lugares enche várias vezes por ano. Por isso o mapa pode
-mostrar alagado bem antes da cota oficial de inundação da régua, que marca o primeiro dano na cidade.</p>
+mostrar alagado bem antes da cota oficial de inundação da régua, que marca o primeiro dano na cidade. O banhado do Gravataí,
+por exemplo, já tem água com o rio mais de 1 m abaixo da cota; ele chega a essa altura em uns 80 dias por ano.</p>
 <p>Onde o satélite já mostrou o lugar <b>seco com o rio mais alto</b>, a água só aparece no mapa quando o rio passa daquele
 nível: ali algo segura a água, como um dique, um aterro ou uma estrada. A medida usa imagens de maio de 2024 em diante e não vale na mata nem
 perto de prédios, onde o satélite não vê a água no chão.</p>
