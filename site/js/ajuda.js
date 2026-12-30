@@ -53,10 +53,12 @@ naquela hora, com as leituras que tinham chegado; ele não é refeito depois. Lo
 avisam que aquilo é passado. <b>Voltar para agora</b> traz o mapa atual.</p>
 
 <h3>Réguas</h3>
-<p>A etiqueta mostra a leitura em metros. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>há 2 h</b>:
-a idade da leitura. <b>ANA</b>, <b>SGB</b> ou <b>Defesa Civil</b>: de onde veio a leitura. <b>⚠</b>: leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio
-alto, nível fora de tudo o que a régua já mediu). A cor compara o nível com as <b>cotas oficiais</b> da régua: verde abaixo
-da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não há cota oficial.</p>
+<p>De longe aparecem só os pontos. Aproximando, cada régua ganha uma caixa com a leitura em metros; todas aparecem juntas e sempre
+no mesmo lugar. <b>Toque na caixa ou no ponto</b> para ver a hora da leitura, se o rio subiu ou baixou nas últimas 3 horas, as
+cotas oficiais, de onde veio a leitura, o zero da régua (medido em campo ou estimado) e as observações sobre ela. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>–</b>: sem leitura. <b>⚠</b>: leitura que
+pede conferência (salto que o rio não faz, valor parado há horas com o rio alto, nível fora de tudo o que a régua já mediu). A cor
+compara o nível com as <b>cotas oficiais</b> da régua: verde abaixo da atenção, amarelo atenção, laranja alerta, vermelho inundação,
+cinza-claro onde não há cota oficial, cinza-escuro sem leitura.</p>
 <p><b>De onde vêm as leituras.</b> A cada 15 minutos o mapa pede todas as réguas à ANA e insiste por até 3 minutos. As que
 ela não entrega são buscadas em outra fonte, também por até 3 minutos: no sistema de alerta do SGB ou na rede da Defesa Civil.
 É sempre a mesma régua, com o mesmo zero, nunca uma vizinha. Se ninguém responde, vale a última leitura, de até 3 h; depois

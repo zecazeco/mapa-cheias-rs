@@ -1,5 +1,7 @@
 const D = window.__D || JSON.parse(document.getElementById('dados').textContent);
-function guardarRodada(A) { const k = A.teste || 'agora';
+function acertarCotas(rr) { for (const r of rr) if (r.nc > 0 && r.ct && !r.certa) {
+  const l = [...r.ct.split(' m (')[0].matchAll(/(atenção|alerta|inundação) [\d,]+/g)].map(m => ['', 'atenção', 'alerta', 'inundação'].indexOf(m[1])); r.nc = l[r.nc - 1] || r.nc; r.certa = 1; } }
+function guardarRodada(A) { acertarCotas(A.reguas); const k = A.teste || 'agora';
   D.teste = A.teste; D.calculado = A.calculado; D.ana = A.ana; D.momentos = { [k]: A.carimbo }; D.reguas = { [k]: A.reguas };
   D.mancha = { u: A.u, mancha: A.mancha, ha: A.ha }; D.trechos = A.trechos;
   for (const h of D.hex) { const a = A.hex[h.h]; h.dom = a ? a[0] : 0; h.m = { [k]: a ? [a[1], 0, a[2]] : [0, 0, 0] }; h.fr = a ? [a[3], a[3]] : [0, 0]; } }
@@ -92,7 +94,7 @@ const map = new maplibregl.Map({
       { id: 'cont', type: 'line', source: 'cont', paint: { 'line-color': 'rgba(216,178,90,.8)', 'line-width': 1.4 } },
       { id: 'hl', type: 'line', source: 'hl', paint: { 'line-color': '#ffffff', 'line-width': 2 } },
       { id: 'reg', type: 'circle', source: 'reg', paint: { 'circle-color': ['get', 'cor'], 'circle-stroke-color': '#08131d',
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2.4, 7, 3.5], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 7, 1.5] } }] }
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2.4, 7, 3.5, 8.7, 5], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 7, 1.5] } }] }
 });
 map.touchZoomRotate.disableRotation();
 map.addImage('hachura', hachura());
@@ -116,43 +118,71 @@ const fonteCid = c => `${c.pop > 3e5 ? 700 : 600} ${c.pop > 1e6 ? 13 : c.pop > 1
 let achada = null;   // cidade buscada: sempre com nome, em dourado
 function rotulos() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); ctx.textBaseline = 'middle';
-  const s = escala(), caixas = [], minPop = s < 130 ? 20000 : s < 300 ? 5000 : 0;
+  const s = escala(), caixas = [], minPop = s < 130 ? 20000 : s < 300 ? 5000 : 0, perto = s >= S_REGUA;
+  if (perto) caixasReguas(caixas); else CAIXAS = [];
   for (const c of achada ? [achada, ...ORDEM] : ORDEM) {
     if (c.pop < minPop && c !== achada) continue;
     const { x, y } = map.project([c.lon, c.lat]); if (x < -10 || x > W + 10 || y < 0 || y > H) continue;
     ctx.font = fonteCid(c); const txt = c.n.toUpperCase(), w = c.w || (c.w = ctx.measureText(txt).width);
-    const esq = x + 5 + w > W - 6, tx = esq ? x - 5 - w : x + 5, cx0 = Math.min(tx, x) - 4, cx1 = Math.max(tx + w, x) + 4;
-    if (c !== achada && caixas.some(b => cx0 < b[1] && b[0] < cx1 && Math.abs(b[2] - y) < 16)) continue;
-    caixas.push([cx0, cx1, y]); const cor = c === achada ? '#ffd166' : '#f1e7cf';
+    const esq = x + 5 + w > W - 6, lados = esq ? [[x - 5 - w, y]] : [[x + 5, y]];
+    if (perto) lados.push([x + 5, y], [x - 5 - w, y], [x - w / 2, y + 13], [x - w / 2, y - 13], [x - w / 2, y + 20], [x - w / 2, y - 20], [x + 5, y + 18], [x + 5, y - 18], [x - 5 - w, y + 18], [x - 5 - w, y - 18]);
+    const cabe = ([tx, ty]) => { const cx0 = Math.min(tx, ty === y ? x : tx) - 4, cx1 = Math.max(tx + w, ty === y ? x : tx) + 4; return !caixas.some(b => cx0 < b[1] && b[0] < cx1 && Math.abs(b[2] - ty) < 16); };
+    const lugar = lados.find(cabe) || (c === achada ? lados[0] : null); if (!lugar) continue;
+    const [tx, ty] = lugar; caixas.push([Math.min(tx, ty === y ? x : tx) - 4, Math.max(tx + w, ty === y ? x : tx) + 4, ty]); const cor = c === achada ? '#ffd166' : '#f1e7cf';
     ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(x, y, c === achada ? 4 : 2.6, 0, 7); ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,16,24,.85)'; ctx.strokeText(txt, tx, y); ctx.fillStyle = cor; ctx.fillText(txt, tx, y);
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,16,24,.85)'; ctx.strokeText(txt, tx, ty); ctx.fillStyle = cor; ctx.fillText(txt, tx, ty);
   }
-  if (s >= 220) etiquetasReguas(s, caixas);
+  desenharCaixas();
 }
-function etiquetasReguas(s, cidades = []) {
-  ctx.font = '600 11.5px Inter, system-ui, sans-serif'; const usadas = [], h = 20;
-  const livre = (bx, by, w) => !usadas.some(u => bx < u[0] + u[2] && u[0] < bx + w && Math.abs(u[1] - by) < h)
-    && !cidades.some(c => bx < c[1] && c[0] < bx + w && Math.abs(c[2] - (by + h / 2)) < 18);
+const S_REGUA = 700, CX_W = 60, CX_H = 19, CX_F = '600 11.5px Inter, system-ui, sans-serif';
+const LUGARES = [w => [8, -CX_H / 2], w => [-8 - w, -CX_H / 2], w => [-w / 2, -8 - CX_H], w => [-w / 2, 8], w => [6, -CX_H - 4], w => [6, 4], w => [-w - 6, -CX_H - 4], w => [-w - 6, 4]];
+function escolherLugares(rr) {
+  const P = rr.map(r => [px(r.lon) * S_REGUA, py(r.lat) * S_REGUA]), cx = (i, l) => { const o = LUGARES[l](CX_W); return [P[i][0] + o[0], P[i][1] + o[1]]; };
+  const custo = (sol, i) => { const a = cx(i, sol[i]); let c = 0.01 * sol[i];
+    for (let j = 0; j < P.length; j++) if (j !== i) { const b = cx(j, sol[j]);
+      if (Math.abs(a[0] - b[0]) < CX_W + 2 && Math.abs(a[1] - b[1]) < CX_H + 2) c += 10;
+      if (P[j][0] > a[0] - 4 && P[j][0] < a[0] + CX_W + 4 && P[j][1] > a[1] - 4 && P[j][1] < a[1] + CX_H + 4) c += 3;
+      if (P[i][0] > b[0] - 4 && P[i][0] < b[0] + CX_W + 4 && P[i][1] > b[1] - 4 && P[i][1] < b[1] + CX_H + 4) c += 3; }
+    return c; };
+  let semente = 42, melhor = null; const sorte = n => (semente = semente * 16807 % 2147483647) % n;
+  for (let k = 0; k < 40; k++) {
+    const sol = P.map(() => k ? sorte(8) : 0);
+    for (let mudou = true, v = 0; mudou && v < 30; v++) { mudou = false;
+      for (let i = 0; i < P.length; i++) { let c0 = custo(sol, i); for (let l = 0; l < 8; l++) { const velho = sol[i]; if (l === velho) continue; sol[i] = l; const c = custo(sol, i); if (c < c0 - 1e-9) { c0 = c; mudou = true; } else sol[i] = velho; } } }
+    const total = sol.reduce((a, _, i) => a + custo(sol, i), 0);
+    if (!melhor || total < melhor[0]) melhor = [total, sol.slice()]; if (total < 3) break;
+  }
+  return Object.fromEntries(rr.map((r, i) => [r.c, melhor[1][i]]));
+}
+const LUGAR = escolherLugares(D.reguas[mom]);
+const textoCaixa = r => (r.niv === null ? '–' : r.leit === null ? `≈${r.niv.toFixed(1).replace('.', ',')} m` : `${dec2(r.leit)} m`) + (r.al ? ' ⚠' : '');
+let CAIXAS = [], aberta = null;   // caixas na tela, para o toque; código da régua com o popup aberto
+function caixasReguas(ocupado) {
+  CAIXAS = []; ctx.font = CX_F;
   for (const r of D.reguas[mom]) {
-    const { x, y } = map.project([r.lon, r.lat]); if (x < -10 || x > W || y < 0 || y > H) continue;
-    const num = r.niv === null ? 'sem leitura' : (r.leit === null ? `≈${r.niv.toFixed(1).replace('.', ',')} m*` : `${dec2(r.leit)} m`)
-      + (r.nc >= 1 ? ` · ${COTA[r.nc + 1][0]}` : '') + (r.id >= 0.5 ? ` · há ${r.id < 1 ? Math.round(r.id * 60) + ' min' : r.id.toFixed(0).replace('.', ',') + ' h'}` : '') + (r.leit !== null && r.fo ? ` · ${r.fo}` : '') + (r.al ? ' ⚠' : ''), nome = r.n.replace(' (DCRS)', '');
-    const w1 = ctx.measureText(num).width + 12, wn = s >= 400 ? ctx.measureText(nome).width + 12 : 0, by = y - h / 2;
-    let bx = null, w2 = 0;
-    for (const [lado, ww] of [[1, wn], [-1, wn], [1, 0], [-1, 0]]) {
-      if (lado === 1 && ww === 0 && wn === 0) continue;
-      const tx = lado > 0 ? x + 6 : x - 6 - w1 - ww;
-      if (livre(tx, by, w1 + ww)) { bx = tx; w2 = ww; break; }
-    }
-    if (bx === null) continue;
-    usadas.push([bx, by, w1 + w2]);
-    ctx.fillStyle = corRegua(r); ctx.fillRect(bx, by, w1, h);
-    if (w2) { ctx.fillStyle = '#0d1823'; ctx.fillRect(bx + w1, by, w2, h); }
-    ctx.strokeStyle = 'rgba(216,178,90,.7)'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, w1 + w2, h);
-    ctx.fillStyle = '#0b1622'; ctx.fillText(num, bx + 6, y); if (w2) { ctx.fillStyle = '#e7edf3'; ctx.fillText(nome, bx + w1 + 6, y); }
+    const { x, y } = map.project([r.lon, r.lat]); if (x < -90 || x > W + 90 || y < -40 || y > H + 40) continue;
+    const txt = textoCaixa(r), w = ctx.measureText(txt).width + 12, [dx, dy] = LUGARES[LUGAR[r.c] || 0](w);
+    CAIXAS.push({ r, x, y, bx: x + dx, by: y + dy, w, txt });
+    ocupado.push([x + dx - 2, x + dx + w + 2, y + dy + CX_H / 2], [x - 7, x + 7, y]);
   }
 }
-const aoMover = () => { rotulos(); if (innerWidth >= 900) desenharMini(); };
+function desenharCaixas() {
+  ctx.font = CX_F; ctx.lineWidth = 1;
+  for (const c of CAIXAS) {
+    ctx.fillStyle = corRegua(c.r); ctx.fillRect(c.bx, c.by, c.w, CX_H);
+    ctx.strokeStyle = c.r.c === aberta ? '#fff' : 'rgba(8,16,24,.75)'; ctx.strokeRect(c.bx, c.by, c.w, CX_H);
+    ctx.fillStyle = c.r.niv === null ? '#fff' : '#0b1622'; ctx.fillText(c.txt, c.bx + 6, c.by + CX_H / 2 + 0.5);
+  }
+}
+function reguaEm(p, folga) {
+  let r = null, bd = 1e9;
+  for (const c of CAIXAS) {
+    const dx = Math.max(c.bx - p.x, 0, p.x - c.bx - c.w), dy = Math.max(c.by - p.y, 0, p.y - c.by - CX_H);
+    const d = Math.min(Math.hypot(dx, dy), Math.max(0, Math.hypot(p.x - c.x, p.y - c.y) - 5)); if (d <= folga && d < bd) { bd = d; r = c.r; }
+  }
+  return r;
+}
+const aoMover = () => { rotulos(); posPop(); if (innerWidth >= 900) desenharMini(); };
 map.on('move', aoMover); map.on('load', aoMover);
 const MED = window.__medidas = { quadros: [], blocos: 0, kb: 0 };
 map.on('sourcedata', e => { for (const f of ['hex', 'satL']) if (e.sourceId === f && !performance.getEntriesByName('f_' + f).length && map.getSource(f) && map.isSourceLoaded(f)) performance.mark('f_' + f); });
@@ -184,6 +214,106 @@ function desenharMini() {
   const B = map.getBounds(), qx = px(B.getWest()), qy = py(B.getNorth());
   mx.strokeStyle = '#d8b25a'; mx.lineWidth = 1.2; mx.strokeRect(ox + (qx - a) * s, oy + (qy - c) * s, (px(B.getEast()) - qx) * s, (py(B.getSouth()) - qy) * s);
 }
+const pop = document.getElementById('pop'), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const NO_GUAIBA = new Set(['87450020', '87450004', '87460007', '87460120', '87460125', '87480000', '87500020', '87500060']);
+const CAD = 'cadastro da ANA', SEM_AUTO = [['Não transmite leitura automática; por isso aparece sem leitura.', CAD]];
+const desde = quando => [`Em operação desde ${quando}.`, CAD];
+const NOTAS = {
+  '85900000': { z: 2.381, o: [['Costuma mandar leitura só às 7h e às 17h.', 'leituras da ANA, de dezembro de 2025 a dezembro de 2026']] },
+  '86950000': { z: -1.91 },
+  '87270000': { z: -0.449, q: ['Provisório', 'zero oficial do SGB (−0,85 m) mais 0,40 m (±0,15 m). A diferença é cálculo deste projeto, com o satélite e a régua da Defesa Civil a 1,9 km.'] },
+  '87380000': { z: 2.106 }, '87382000': { z: -0.42 }, '87399000': { z: 0.049 },
+  '87450005': { z: -0.129, o: SEM_AUTO },
+  '87450020': { z: 0, o: [desde('agosto de 2025')] },
+  '87450004': { z: -0.34, q: ['Estimado', 'por uma referência do SGB no cais, sem medir na própria régua.'] },
+  '87460007': { z: -0.19, o: SEM_AUTO }, '87460120': { z: -0.095, o: SEM_AUTO }, '87500020': { z: -0.055, o: SEM_AUTO },
+  '85930001': { z: -0.08, e: 0.1, o: [desde('janeiro de 2026')] }, '87036800': { z: -0.03, e: 0.1, o: [desde('outubro de 2025')] }, '87450030': { z: 0, e: 0.1, o: [desde('março de 2026')] },
+  '87460125': { z: -0.03, e: 0.1, o: [desde('dezembro de 2025'), ['O sensor não desce de uns 0,80 m: leitura abaixo de 0,85 m não é usada.', 'cálculo deste projeto, pelas leituras da régua']] },
+  '87480000': { z: -0.07, e: 0.1, o: [desde('fevereiro de 2026')] }, '87500060': { z: 0.05, e: 0.1, o: [desde('outubro de 2025')] },
+  '87170000': { z: -0.76, q: ['Confirmado, com ressalva', 'a lista do SGB traz +0,76 m; o cadastro da ANA dá o valor negativo, e o satélite confere.'],
+    o: [['O fundo do rio ali subiu cerca de 0,5 m depois das cheias de 2023 e 2024.', 'perfis do rio medidos pela ANA'], ['Em novembro de 2023 a cheia arrastou o tubo do sensor, e ela marcou até 1,3 m a menos.', 'histórico da estação na ANA e marca de cheia nivelada']] },
+  '86510000': { z: 33.985 },
+  '86720000': { z: 28.16, o: [['Mudou de lugar na cheia de setembro de 2023, cerca de 1,1 km rio abaixo. O zero oficial vale também no lugar novo.', 'posições do SGB e do cadastro da ANA; a data e o zero são cálculo deste projeto, com o satélite']] },
+  '86879300': { z: -0.541 },
+  '86881000': { z: -0.65, q: ['Confirmado', 'tabela de marcas da cheia de 2024 do SGB.', 1] },
+  '86895000': { z: -0.71 }, '87150000': { z: 129.66 },
+  '87159600': { z: -0.6, e: 0.5, o: [desde('dezembro de 2025')] },
+  '87160000': { z: 52.972, q: ['Em dúvida', 'é o zero oficial do SGB, mas a régua parece ter sido mexida.'],
+    o: [['Possivelmente movida ou reinstalada na cheia de maio de 2024: desde então marca cerca de 0,5 m acima da água medida pelo satélite, e antes os dois batiam.', 'cálculo deste projeto, com 95 medidas do satélite; nenhum órgão confirmou']] },
+  '87163000': { z: 32.01, e: 0.5, o: [desde('outubro de 2024')] }, '87165001': { z: 20.01, e: 0.5, o: [desde('agosto de 2023')] },
+  '87168590': { z: 7.85, e: 0.5, o: [desde('agosto de 2025')] }, '87376000': { z: 8.49, e: 0.3 },
+};
+const sinal2 = v => (v < -0.004 ? '−' : '') + dec2(Math.abs(v));
+function zeroDe(r) {
+  const n = NOTAS[r.c]; if (!n) return '';
+  const [tit, txt] = n.q || (n.e ? ['Estimado', `medido por satélite (±${String(n.e).replace('.', ',')} m); falta medir em campo.`] : ['Confirmado', 'medido em campo, zero oficial do SGB.']);
+  return `<details${sobreAberto ?? larga() ? ' open' : ''}><summary>Zero${n.o ? ' e observações' : ''} da régua</summary>
+<p><b>Zero da régua: ${sinal2(n.z)} m.</b> <span class="z${n.e || (n.q && !n.q[2]) ? 'e' : 'c'}">${tit}</span>: ${txt}</p>
+${(n.o || []).map(([o, fonte]) => `<p class="ob">${o}<small>Fonte: ${fonte}.</small></p>`).join('')}</details>`;
+}
+let sobreAberto = null;   // a pessoa abriu ou fechou: vale para as próximas réguas
+const COR_NOME = ['cinza-claro', 'verde', 'amarelo', 'laranja', 'vermelho'], larga = () => innerWidth >= 900;
+const asHoras = (s, a, as) => `${+s.slice(11, 13) === 1 ? a : as} ${horaCurta(s)}`;   // "à 1h", "às 3h"
+const horaCurta = s => `${+s.slice(11, 13)}h${s.slice(14, 16) === '00' ? '' : s.slice(14, 16)}`;
+function cotasDe(r) {   // "atenção 5,00 · alerta 9,00 · inundação 18,00 m (régua; fonte)" → [[nome, m], ...]
+  if (!r.ct) return { lista: [], mar: false };
+  return { lista: [...r.ct.split(' m (')[0].matchAll(/(atenção|alerta|inundação) ([\d,]+)/g)].map(m => [m[1], +m[2].replace(',', '.')]), mar: / m \(Imbituba/.test(r.ct) };
+}
+function explicarCor(r) {
+  if (r.niv === null) return '<b>Cinza-escuro:</b> sem leitura nas últimas 3 horas.';
+  if (r.nc < 0 || !r.ct) return '<b>Cinza-claro:</b> esta régua não tem cota oficial de atenção, alerta ou inundação.';
+  const { lista, mar } = cotasDe(r), nomes = ['', 'atenção', 'alerta', 'inundação'], v = mar || r.leit === null ? r.niv : r.leit;
+  const prox = lista.find(([n]) => nomes.indexOf(n) > r.nc), falta = prox && (mar || r.leit !== null) && prox[1] > v ? ` Faltam ${dec2(prox[1] - v)} m para ${r.nc ? `a de ${prox[0]}` : 'chegar nela'}.` : '';
+  const onde = r.nc ? `passou da cota de ${nomes[r.nc]}` : `abaixo da cota de ${lista[0][0]}`;
+  return `<b>${COR_NOME[r.nc + 1][0].toUpperCase() + COR_NOME[r.nc + 1].slice(1)}:</b> ${onde}.${r.nc === 3 ? ' É quando começa o dano na cidade.' : falta}`;
+}
+function conteudoPop(r) {
+  const { lista, mar } = cotasDe(r), nomes = ['', 'atenção', 'alerta', 'inundação'], min = r.hora ? Math.round((Date.now() - Date.parse(r.hora.replace(' ', 'T') + '-03:00')) / 6e4) : 0;
+  const ha = PASSADO || D.teste || min < 0 || min > 1440 ? '' : min < 60 ? ` (há ${min} min)` : ` (há ${Math.floor(min / 60)} h${min % 60 ? ' ' + min % 60 + ' min' : ''})`;
+  const dia = r.hora ? `${r.hora.slice(8, 10)}/${r.hora.slice(5, 7)}` : '';
+  return `<button class="fx" aria-label="Fechar">✕</button><h3>${esc(r.n.replace(' (DCRS)', ''))}<small>${NO_GUAIBA.has(r.c) ? 'Guaíba' : 'rio ' + esc(r.rio.replace(' alto', ''))}</small></h3>
+<div class="lt"><i style="background:${corRegua(r)}"></i><b>${r.niv === null ? 'Sem leitura' : r.leit === null ? `≈ ${r.niv.toFixed(1).replace('.', ',')} m` : `${dec2(r.leit)} m`}</b><span id="popTend"></span></div>
+<p>${r.leit !== null ? `Lida ${asHoras(r.hora, 'à', 'às')} de ${dia}${ha}. Fonte: ${esc(r.fo || 'ANA')}.` : r.niv !== null ? 'A régua parou: altura em relação ao nível do mar, estimada pelas réguas vizinhas.' : 'A régua não mandou leitura nas últimas 3 horas.'}</p>
+<p>${explicarCor(r)}</p>
+${lista.length ? `<div class="ct">${lista.map(([n, m]) => `<div${nomes.indexOf(n) === r.nc ? ' class="ja"' : ''}><i style="background:${COTA[nomes.indexOf(n) + 1][1]}"></i>${n}<b>${dec2(m)} m</b></div>`).join('')}</div>${mar ? '<p class="pq">Cotas em relação ao nível do mar.</p>' : ''}` : ''}
+${r.al ? `<p class="al">⚠ Em conferência: ${esc(r.al.replace(/^zero em conferência: /, ''))}.</p>` : ''}
+${zeroDe(r)}`;
+}
+function posPop() {
+  if (!aberta) return; const r = D.reguas[mom].find(r => r.c === aberta); if (!r) return;
+  const { x, y } = map.project([r.lon, r.lat]), f = document.getElementById('folha').getBoundingClientRect(), w = pop.offsetWidth;
+  if (larga()) {
+    const dir = x + 80 + w < W - 8, esqP = Math.max(8, Math.min(W - w - 8, dir ? x + 80 : x - 80 - w)), fim = esqP + w > f.left - 8 ? f.top - 8 : H - 8;
+    pop.style.maxHeight = fim - 88 + 'px'; const h = pop.offsetHeight;
+    pop.style.left = esqP + 'px'; pop.style.top = Math.max(88, Math.min(fim - h, y - h / 2)) + 'px';
+  } else {
+    const acima = y - 30 - 58, abaixo = f.top - 8 - (y + 30), sobe = acima >= abaixo;
+    pop.style.maxHeight = Math.max(150, sobe ? acima : abaixo) + 'px'; const h = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(W - w - 8, x - w / 2)) + 'px'; pop.style.top = Math.max(58, sobe ? y - 30 - h : y + 30) + 'px';
+  }
+  pop.style.visibility = x < -20 || x > W + 20 || y < 40 || y > (larga() ? H : f.top) + 20 ? 'hidden' : '';
+}
+let vezTend = 0;
+async function tendencia(r) {   // quanto mudou em ~3 h, com as horas guardadas da linha do tempo; sem elas, não diz nada
+  const vez = ++vezTend; if (r.leit === null || !LISTA.length) return;
+  const alvo = ms(r.hora) - 3 * HORA, x = LISTA.reduce((a, b) => Math.abs(ms(b[0]) - alvo) < Math.abs(ms(a[0]) - alvo) ? b : a);
+  try {
+    const a = (await baixarHora(x)).reguas.find(q => q.c === r.c); if (vez !== vezTend || !a || a.leit === null) return;
+    const h = (ms(r.hora) - ms(a.hora)) / HORA; if (h < 1 || h > 6) return;
+    const cm = Math.round((r.leit - a.leit) * 100), e = document.getElementById('popTend');
+    if (e) e.textContent = `${Math.abs(cm) < 3 ? 'parado' : `${cm > 0 ? '▲ subiu' : '▼ baixou'} ${Math.abs(cm) >= 100 ? dec2(Math.abs(cm) / 100) + ' m' : Math.abs(cm) + ' cm'}`} desde ${asHoras(a.hora, 'a', 'as')}`; posPop();
+  } catch (e) { /* sem essa hora: fica sem a tendência */ }
+}
+function abrirPop(cod) {
+  const r = D.reguas[mom].find(r => r.c === cod); if (!r) { fecharPop(); return; }
+  const nova = aberta !== cod; aberta = cod; pop.innerHTML = conteudoPop(r); pop.querySelector('.fx').onclick = fecharPop;
+  pop.style.display = 'block'; if (nova) pop.scrollTop = 0;
+  const dt = pop.querySelector('details'); if (dt) { const era = dt.open; dt.ontoggle = () => { if (dt.open !== era || sobreAberto !== null) sobreAberto = dt.open; posPop(); }; }
+  posPop(); tendencia(r); rotulos();
+  if (nova && !larga()) { const { x, y } = map.project([r.lon, r.lat]), alvo = document.getElementById('folha').getBoundingClientRect().top - 34, dx = x < 70 ? x - 70 : x > W - 110 ? x - W + 110 : 0; if (alvo - y > 4 || y > alvo || dx) map.panBy([dx, y - alvo], { duration: 300 }); }
+}
+function fecharPop() { if (!aberta) return; aberta = null; vezTend++; pop.style.display = 'none'; pop.style.visibility = ''; rotulos(); }
+addEventListener('keydown', e => { if (e.key === 'Escape') fecharPop(); });
 const folha = document.getElementById('folha'), corpo = document.getElementById('corpo');
 const folhaAltura = () => folha.getBoundingClientRect().height || 120;
 function posZoom() { const z = document.getElementById('zoomb'), h = folhaAltura(), at = document.getElementById('atrib'), larga = innerWidth >= 900;
@@ -230,6 +360,8 @@ let alvoToque = null, fimToque = 0;
 map.on('click', e => {
   const agora = performance.now();
   if (agora < fimToque) { if (alvoToque) map.easeTo({ ...alvoToque, duration: Math.max(150, fimToque - agora) }); return; }
+  const rg = reguaEm(e.point, COM_MOUSE ? 3 : 14); if (rg) { abrirPop(rg.c); return; }
+  if (aberta) { fecharPop(); return; }
   const a = achar(e.point);
   if (a && a.f && a.f[F_3D]) { location.href = `${LINK_3D}?momento=${D.momentos[mom]}&abrir=${a.f[F_3D]}`; return; }
   if (a && a.src === 'mancha') return;
@@ -244,6 +376,7 @@ const situacao = (nv, par) => nv < 0 ? 'Sem dado' : par ? 'Sem leitura recente' 
 const COM_MOUSE = matchMedia('(hover: hover)').matches;   // no celular, o toque também gera 'mousemove': sem dica nem marca
 map.on('mousemove', e => {
   if (!COM_MOUSE) return;
+  if (reguaEm(e.point, 3)) { marcar(null, null); dicaEl.style.display = 'none'; cv.style.cursor = 'pointer'; return; }
   const a = achar(e.point);
   if (!a) { marcar(null, null); dicaEl.style.display = 'none'; cv.style.cursor = ''; return; }
   if (a.src === 'mancha') { marcar(null, null); cv.style.cursor = '';
@@ -288,7 +421,7 @@ busca.addEventListener('keydown', e => {
 });
 sugest.addEventListener('mousedown', e => e.preventDefault());   // não perde o foco antes do clique
 sugest.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) irPara(achadas[+b.dataset.i]); });
-function redimensionar() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; rot.width = W * DPR; rot.height = H * DPR; rot.style.width = W + 'px'; rot.style.height = H + 'px'; miniBase = null; miniR = null; posZoom(); rotulos(); }
+function redimensionar() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; rot.width = W * DPR; rot.height = H * DPR; rot.style.width = W + 'px'; rot.style.height = H + 'px'; miniBase = null; miniR = null; posZoom(); rotulos(); if (aberta) abrirPop(aberta); }
 addEventListener('resize', redimensionar);
 let PASSADO = null;   // hora mostrada quando não é a de agora (linha do tempo)
 const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -322,7 +455,7 @@ function trocarRodada(A) {
   for (const h of D.hex) Object.assign(GJ_HEX.features[h.i].properties, estiloHex(h));
   map.getSource('hex').setData(GJ_HEX); map.getSource('mancha').setData(MANCHA.mancha); map.getSource('reg').setData(gjReguas());
   miniBase = null; dicaEl.style.display = 'none';
-  mostrarHora(); mostrarAviso(); atualizarStats(); pertoAgora = null; painel(); aoMover();
+  mostrarHora(); mostrarAviso(); atualizarStats(); pertoAgora = null; painel(); aoMover(); if (aberta) abrirPop(aberta);
 }
 const VERSOES = [...document.scripts].flatMap(s => [...(s.src + s.textContent).matchAll(/\?v=(\w+)/g)].map(m => m[1]));
 async function mudouVersao() {

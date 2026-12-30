@@ -40,12 +40,15 @@ ou da literatura, e nada é ajustado só para "fechar" com uma cheia conhecida. 
 | Vermelho (**Alagado**) | água fora do leito, mesmo descontando a margem de erro |
 | Amarelo (**Incerteza**) | pode alagar ou não, conforme a margem de erro |
 
-**Réguas:** a etiqueta mostra a leitura em metros. "≈" quer dizer que a régua parou e o nível foi estimado pelas
-vizinhas; "há 2 h" é a idade da leitura; **ANA**, **SGB** ou **Defesa Civil** é de onde ela veio (quando a ANA não responde, uma faixa
-avisa no alto; se ninguém responde, valem as últimas leituras, de até 3 h; numa subida rápida, uma leitura de 3 h pode estar 2 a 3 m abaixo do rio); ⚠ marca uma leitura que pede conferência (salto que o rio não faz, valor parado
-há horas com o rio alto, nível fora de tudo o que a régua já mediu). A cor da etiqueta compara o nível com as **cotas
-oficiais** da régua: verde abaixo da atenção, amarelo atenção, laranja alerta, vermelho inundação, cinza claro onde não
-há cota oficial.
+**Réguas:** de longe aparecem só os pontos; aproximando, cada régua ganha uma caixa com a leitura em metros, todas juntas e sempre
+no mesmo lugar. "≈" quer dizer que a régua parou e o nível foi estimado pelas vizinhas; "–", que está sem leitura; ⚠ marca uma
+leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio alto, nível fora de tudo o que a régua já
+mediu). A cor compara o nível com as **cotas oficiais** da régua: verde abaixo da atenção, amarelo atenção, laranja alerta,
+vermelho inundação, cinza claro onde não há cota oficial, cinza escuro sem leitura.
+Tocando na caixa ou no ponto, abre um cartão com a hora da leitura, quanto o rio subiu ou baixou em cerca de 3 horas, as cotas
+oficiais, de onde veio a leitura (**ANA**, **SGB** ou **Defesa Civil**), o zero da régua (confirmado, estimado, provisório ou em
+dúvida) e as observações, com a fonte de cada uma. Quando a ANA não responde, uma faixa avisa no alto; se ninguém responde, valem as
+últimas leituras, de até 3 h, e numa subida rápida uma leitura de 3 h pode estar 2 a 3 m abaixo do rio.
 
 No topo fica a hora dos dados. A página aberta se atualiza sozinha: a cada 2 minutos ela confere se saiu um mapa novo e, se
 saiu, troca os dados sem sair do lugar. Se o mapa parar de atualizar, uma faixa avisa desde quando.
@@ -64,7 +67,7 @@ A cada 15 minutos:
      sempre a mesma régua, com o mesmo zero, nunca uma vizinha;
    - se ninguém respondeu, a **última leitura guardada**, de até 3 h; depois disso, a régua fica sem leitura.
 
-   A etiqueta da régua diz de onde veio a leitura. Cada leitura vira **metros acima do nível do mar** (referencial oficial de Imbituba) com o zero nivelado
+   O cartão da régua diz de onde veio a leitura. Cada leitura vira **metros acima do nível do mar** (referencial oficial de Imbituba) com o zero nivelado
    oficial de cada régua (SGB/ANA). As réguas da Defesa Civil no Delta e no Guaíba ainda não têm zero oficial: o zero
    foi estimado pelo satélite SWOT e é provisório (±0,1 m). Uma régua fora da linha do rio entra no cálculo
    se estiver ligada a ela por água permanente (ESA WorldCover): no Guaíba, Barra do Ribeiro entra; Itapuã e Eldorado
@@ -72,7 +75,7 @@ A cada 15 minutos:
 2. **Conferência automática.** Saltos impossíveis, sensor travado e valores fora de tudo o que a régua já mediu ganham
    a marca ⚠.
 3. **Régua parada.** O nível é estimado pela régua vizinha (relação entre as duas, testada em cheias que o cálculo não
-   tinha visto). A etiqueta mostra "≈" e a margem de erro cresce.
+   tinha visto). A caixa da régua mostra "≈" e a margem de erro cresce.
 4. **Nível entre as réguas.** Entre duas réguas, o nível é a reta entre elas mais a forma da linha d'água medida por
    satélite: altimetria da superfície da água do **SWOT** (NASA/CNES), laser do **ICESat-2** (NASA) e o perfil do rio no
    relevo. Uma medida do SWOT só entra se as outras medidas da mesma passagem, a até 2 km, a confirmarem (até 1 m da
