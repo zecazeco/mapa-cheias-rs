@@ -290,14 +290,21 @@ sugest.addEventListener('mousedown', e => e.preventDefault());   // não perde o
 sugest.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) irPara(achadas[+b.dataset.i]); });
 function redimensionar() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; rot.width = W * DPR; rot.height = H * DPR; rot.style.width = W + 'px'; rot.style.height = H + 'px'; miniBase = null; miniR = null; posZoom(); rotulos(); }
 addEventListener('resize', redimensionar);
+let PASSADO = null;   // hora mostrada quando não é a de agora (linha do tempo)
+const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const horaLocal = s => new Date(s.replace(' ', 'T') + ':00Z');   // só para contas de calendário: a hora escrita é a de Brasília
+const horaExtenso = s => `${SEMANA[horaLocal(s).getUTCDay()]}, ${s.slice(8, 10)}/${s.slice(5, 7)}, ${+s.slice(11, 13)}h${s.slice(14, 16) === '00' ? '' : s.slice(14, 16)}`;
 function mostrarHora() { const calc = D.calculado || D.ref, e = document.getElementById('momento');
+  document.body.classList.toggle('passado', !!PASSADO); e.classList.toggle('passado', !!PASSADO); e.classList.toggle('sim', !!D.teste && !PASSADO);
+  if (PASSADO) { e.textContent = `Você está vendo ${horaExtenso(PASSADO)}. Não é agora.` + (D.teste ? ` (Teste com a ${D.teste})` : ''); return; }
   const dt = calc ? `${calc.slice(8, 10)}/${calc.slice(5, 7)}/${calc.slice(0, 4)} ${calc.slice(11, 16)}` : '?';
-  if (D.teste) { e.classList.add('sim'); e.textContent = `SIMULAÇÃO · cheia de maio/2024 · dados de ${dt}, não é agora`; }
+  if (D.teste) e.textContent = `TESTE com a ${D.teste} · dados de ${dt}, não é agora`;
   else e.textContent = `Dados de ${dt}`; }
 function mostrarAviso() { const calc = D.calculado || D.ref, e = document.getElementById('parado');
   const velho = !D.teste && calc && Date.now() - Date.parse(calc.replace(' ', 'T') + '-03:00') > 30 * 60e3;
   let txt = '';
-  if ((velho || Q.get('parado')) && calc) txt = `Mapa sem atualizar desde ${calc.slice(8, 10)}/${calc.slice(5, 7)} ${calc.slice(11, 16)}`;
+  if (PASSADO) txt = '';   // no passado, a faixa roxa já diz a hora
+  else if ((velho || Q.get('parado')) && calc) txt = `Mapa sem atualizar desde ${calc.slice(8, 10)}/${calc.slice(5, 7)} ${calc.slice(11, 16)}`;
   else if (D.ana && D.ana.pedidos && !D.ana.ok && !D.teste) { const u = D.ana.ultima;
     const desde = u ? ` desde ${u.slice(8, 10)}/${u.slice(5, 7)} ${u.slice(11, 16)}` : '';
     const outras = [...new Set(Object.values(D.ana.outra_fonte || {}))].map(f => f === 'SGB' ? 'do SGB' : `da ${f}`).sort().reverse().join(' e ');
@@ -326,6 +333,64 @@ async function mudouVersao() {
     sessionStorage.setItem('versao', nova); return true;
   } catch (e) { return false; }
 }
+let RODADA = window.__A || null, LISTA = [], INI_T = 0, alvoT = null, carregandoT = false, arrastando = false;
+const T = { caixa: document.getElementById('tempo'), txt: document.getElementById('tempoTxt'), volta: document.getElementById('tempoVolta'),
+  svg: document.getElementById('tempoSvg'), barra: document.getElementById('tempoBarra'), dias: document.getElementById('tempoDias') };
+const HORA = 3600e3, ms = s => +horaLocal(s), guardadas = new Map();
+const posT = s => Math.floor((ms(s) - INI_T) / HORA);   // lugar na barra: a hora cheia em que a rodada saiu (14h03 e 14h41 são as 14h)
+async function lerLista() {
+  try {
+    const r = await fetch('dados/passado/lista.json', { cache: 'no-cache', signal: AbortSignal.timeout(30e3) });
+    if (!r.ok) return;
+    const l = (await r.json()).horas.filter(x => x[0] < RODADA.calculado);
+    if (l.length < 2) return;
+    const em = PASSADO || null; LISTA = l; INI_T = Math.floor(ms(l[0][0]) / HORA) * HORA;
+    T.barra.max = Math.ceil((ms(RODADA.calculado) - INI_T) / HORA);
+    T.barra.value = em ? posT(em) : T.barra.max;
+    T.caixa.style.display = 'block'; desenharTempo(); textoTempo(); posZoom();
+  } catch (e) { /* sem lista: a página fica como sempre foi, só com o mapa de agora */ }
+}
+function desenharTempo() {
+  const n = +T.barra.max, topo = Math.max(2000, ...LISTA.map(x => x[2])), al = v => 38 * v / topo;
+  T.svg.setAttribute('viewBox', `0 0 ${n} 42`);
+  let s = `<rect x="0" y="40" width="${n}" height="2" fill="#33506a"/>`;
+  for (const [h, , ha] of LISTA) { const x = posT(h) - 0.5; s += `<rect x="${x}" y="${(40 - al(ha)).toFixed(1)}" width="1.03" height="${al(ha).toFixed(1)}" fill="#d63a2f" opacity=".8"/><rect x="${x}" y="40" width="1.03" height="2" fill="#8fd0ff"/>`; }
+  let d = '';
+  for (let t = Math.ceil(INI_T / 864e5) * 864e5; t < INI_T + n * HORA; t += 864e5) { const x = (t - INI_T) / HORA, dia = new Date(t);
+    s += `<rect x="${x}" y="0" width="${(n / 400).toFixed(3)}" height="42" fill="#6d8299"/>`;
+    if (x / n < 0.86) d += `<span style="left:${(100 * x / n).toFixed(1)}%">${SEMANA[dia.getUTCDay()].slice(0, 3)} ${dia.getUTCDate()}</span>`; }
+  T.svg.innerHTML = s; T.dias.innerHTML = d + '<span style="right:-10px;color:#fff">agora</span>';
+}
+const horaDaBarra = () => { const v = +T.barra.value; if (v >= +T.barra.max) return null;
+  return LISTA.reduce((a, b) => Math.abs(posT(b[0]) - v) < Math.abs(posT(a[0]) - v) ? b : a); };
+function textoTempo(estado) {
+  const x = horaDaBarra(), dias = Math.max(1, Math.round((ms(RODADA.calculado) - INI_T) / 864e5));
+  const nome = x ? horaExtenso(x[0]) : 'agora'; T.barra.setAttribute('aria-valuetext', nome);
+  T.txt.innerHTML = x ? `<b>${nome}</b>${estado ? ` · ${estado}` : ''}` : `Arraste para ver ${dias > 1 ? `os últimos ${dias} dias` : 'as últimas horas'}`;
+  T.volta.hidden = !x;
+}
+async function baixarHora(x) {
+  if (guardadas.has(x[1])) return guardadas.get(x[1]);
+  const r = await fetch(`dados/passado/${x[1]}.json`, { signal: AbortSignal.timeout(30e3) }); if (!r.ok) throw new Error(r.status);
+  const A = await r.json(); guardadas.set(x[1], A); if (guardadas.size > 10) guardadas.delete(guardadas.keys().next().value); return A;
+}
+async function irParaHora() {
+  alvoT = horaDaBarra(); textoTempo(); if (carregandoT) return; carregandoT = true;
+  let falhou = false;
+  try {
+    for (;;) { const x = alvoT, chave = x ? x[0] : null; if (chave === PASSADO) break;
+      const espera = setTimeout(() => textoTempo('carregando'), 250);
+      let A; try { A = x ? await baixarHora(x) : RODADA; } finally { clearTimeout(espera); }
+      if (x !== alvoT && !arrastando) continue;
+      PASSADO = chave; trocarRodada(A); textoTempo(); await new Promise(requestAnimationFrame);
+    }
+  } catch (e) { falhou = true; } finally { carregandoT = false; }
+  if (falhou) { const i = PASSADO; T.barra.value = i ? posT(i) : T.barra.max; textoTempo(); T.txt.append(' · sem conexão, não deu para abrir essa hora'); }
+}
+T.barra.addEventListener('pointerdown', () => { arrastando = true; });
+for (const n of ['pointerup', 'pointercancel', 'blur']) T.barra.addEventListener(n, () => { arrastando = false; });
+T.barra.addEventListener('input', irParaHora);
+T.volta.onclick = () => { T.barra.value = T.barra.max; irParaHora(); };
 let ultimaBusca = Date.now(), buscando = false;
 async function buscarRodada() {
   if (buscando || document.hidden || D.teste || !window.__A) return;
@@ -333,9 +398,10 @@ async function buscarRodada() {
   try {
     const r = await fetch('dados/agora.json', { cache: 'no-cache', signal: AbortSignal.timeout(30e3) });
     const A = r.ok ? await r.json() : null;
-    if (A && !A.teste && A.calculado > D.calculado && A.reguas && A.hex && A.mancha) {
-      if (await mudouVersao()) { location.reload(); return; }
-      trocarRodada(A);
+    if (A && !A.teste && A.calculado > RODADA.calculado && A.reguas && A.hex && A.mancha) {
+      if (!PASSADO && await mudouVersao()) { location.reload(); return; }
+      RODADA = A; if (!PASSADO) trocarRodada(A);   // vendo o passado: guarda a nova para quando voltar, sem mexer na tela
+      if (!arrastando) await lerLista();
     }
   } catch (e) { /* sem rede ou resposta cortada: fica a rodada que está na tela; o aviso cuida do resto */ }
   finally { buscando = false; }
@@ -349,6 +415,6 @@ map.once('load', () => {
   performance.mark('load');
   const h = Q.get('foco') && D.hex.find(h => h.h === Q.get('foco'));
   if (h) map.jumpTo({ center: [h.lon, h.lat], zoom: Z_TOQUE }); else if (!/^#[\d.]+\/-?[\d.]+\/-?[\d.]+/.test(location.hash)) enquadrar(0);
-  carregarF8();
+  carregarF8(); if (RODADA) lerLista();
   map.once('idle', () => { performance.mark('idle'); window.__pronto = true; setTimeout(() => carregarF8(true), 200); });
 });

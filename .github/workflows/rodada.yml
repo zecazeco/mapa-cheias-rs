@@ -2,7 +2,7 @@
 # Disparo principal: cron-job.org chamando a API workflow_dispatch a cada 15 min (o agendamento do GitHub não disparou
 # nenhuma vez em 23/12/2026). O "schedule" abaixo fica só de reserva.
 # O cálculo vem do ramo "producao" de um repositório privado, buscado na hora com um token só de leitura (segredo
-# MODELO_TOKEN); só a pasta site/ (com o agora.json da rodada) é publicada. A saída do cálculo não aparece no registro.
+# MODELO_TOKEN); só a pasta site/ (com o agora.json da rodada e um mapa por hora dos últimos 4 dias) é publicada. A saída do cálculo não aparece no registro.
 # Ações fixadas pelo SHA do commit (a versão fica no comentário): uma etiqueta movida não muda o que roda aqui.
 name: rodada
 on:
@@ -108,6 +108,25 @@ jobs:
           path: modelo/data/leve/polderes_estado.json
           key: polderes-${{ github.run_id }}
       - run: rm -rf modelo
+      # linha do tempo: um mapa por hora dos últimos 4 dias. Se algo aqui falhar, o site sai só com o mapa de agora
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+        continue-on-error: true
+        with:
+          path: passado
+          key: passado-${{ github.run_id }}
+          restore-keys: passado-
+      - name: Guardar a hora
+        id: hora
+        continue-on-error: true
+        run: |
+          python pub/.github/guardar_hora.py pub/site/dados/agora.json passado https://zecazeco.github.io/mapa-cheias-rs >> "$GITHUB_OUTPUT"
+          rm -rf pub/site/dados/passado && cp -r passado pub/site/dados/passado
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+        if: steps.hora.outputs.novo == 'sim'
+        continue-on-error: true
+        with:
+          path: passado
+          key: passado-${{ github.run_id }}
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa   # v3.0.1
         with:
           path: pub/site

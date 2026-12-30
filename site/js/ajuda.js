@@ -46,6 +46,12 @@ por exemplo, já tem água com o rio mais de 1 m abaixo da cota; ele chega a ess
 nível: ali algo segura a água, como um dique, um aterro ou uma estrada. A medida usa imagens de maio de 2024 em diante e não vale na mata nem
 perto de prédios, onde o satélite não vê a água no chão.</p>
 
+<h3>Os últimos dias</h3>
+<p>Arraste a linha branca do painel para ver como o mapa estava em cada hora dos últimos 4 dias: a água, as áreas, as réguas e
+as cores mudam juntas. As barras vermelhas mostram quanto havia de água fora do leito em cada hora. É o mapa que o site mostrou
+naquela hora, com as leituras que tinham chegado; ele não é refeito depois. Longe do agora, uma faixa roxa e uma moldura roxa
+avisam que aquilo é passado. <b>Voltar para agora</b> traz o mapa atual.</p>
+
 <h3>Réguas</h3>
 <p>A etiqueta mostra a leitura em metros. <b>≈</b>: a régua parou e o nível foi estimado pelas vizinhas. <b>há 2 h</b>:
 a idade da leitura. <b>ANA</b>, <b>SGB</b> ou <b>Defesa Civil</b>: de onde veio a leitura. <b>⚠</b>: leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio

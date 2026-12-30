@@ -50,6 +50,10 @@ há cota oficial.
 No topo fica a hora dos dados. A página aberta se atualiza sozinha: a cada 2 minutos ela confere se saiu um mapa novo e, se
 saiu, troca os dados sem sair do lugar. Se o mapa parar de atualizar, uma faixa avisa desde quando.
 
+**Os últimos 4 dias.** Arrastando a linha branca do painel, o mapa mostra cada hora dos últimos 4 dias: água, áreas, réguas e
+cores mudam juntas. É o mapa que o site mostrou naquela hora, sem recalcular. Fora do agora, uma faixa e uma moldura roxas
+avisam que aquilo é passado. As barras vermelhas são a área com água fora do leito em cada hora.
+
 ## Como é calculado
 
 A cada 15 minutos:
@@ -197,3 +201,4 @@ ajustes:
 - `.github/workflows/rodada.yml`: a cada 15 minutos um agendador externo dispara o fluxo pela API do GitHub (o
   agendamento do próprio GitHub fica de reserva). O fluxo busca o código do cálculo (repositório privado), lê as réguas,
   calcula a rodada (~1 min), grava `site/dados/agora.json` e publica o site.
+- `.github/guardar_hora.py`: guarda a primeira rodada de cada hora, por 4 dias, para a linha do tempo.

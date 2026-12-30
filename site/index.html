@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mnc6DCweCaUrtASuAe/R8UT+BmO+vZgWUONamieoEWA=' 'sha256-psdoEaF+OD0AdJ1e76hQR7/0SmmnAAyuidw3bPp8FGE=' 'sha256-c7i8cjsMYgGKsQfjjSmOkw49Q4tupdbjq1PLyEy+mxI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://gibs.earthdata.nasa.gov; connect-src 'self' https://server.arcgisonline.com https://gibs.earthdata.nasa.gov; worker-src blob:; child-src blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mnc6DCweCaUrtASuAe/R8UT+BmO+vZgWUONamieoEWA=' 'sha256-psdoEaF+OD0AdJ1e76hQR7/0SmmnAAyuidw3bPp8FGE=' 'sha256-weVncsSgAYbFzvYfK4a2L9TGnjpeByljNpmrm95c5bQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://gibs.earthdata.nasa.gov; connect-src 'self' https://server.arcgisonline.com https://gibs.earthdata.nasa.gov; worker-src blob:; child-src blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1622">
@@ -43,6 +43,24 @@ button{font:inherit;color:inherit}
 .teste select{flex:1;min-width:0;background:#0f1e2d;color:var(--texto);border:1px solid var(--borda);border-radius:6px;font-size:11px;padding:2px}
 .momento{margin-top:6px;padding:5px 10px;border-radius:10px;background:#16283a;color:#c9d6e2;font-size:12.5px}
 .momento.sim{background:#5b2a86;color:#fff;font-weight:600;letter-spacing:.01em}
+/* linha do tempo (30/12/2026): fora do agora, faixa no alto e moldura no mapa, para um print não passar por mapa de agora */
+.momento.passado{background:#5b2a86;color:#fff;font-weight:600;font-size:14px}
+body.passado #mapa::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px #9b5bd6;pointer-events:none;z-index:3}
+.tempo{display:none;flex:none;margin-bottom:6px}
+.tempo .cab{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;font-size:12.5px;color:var(--suave)}
+.tempo .cab b{color:var(--texto);font-size:14px;font-weight:600}
+.tempo button{height:34px;padding:0 12px;border-radius:17px;border:1px solid #9b5bd6;background:#5b2a86;color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.tempo button[hidden]{display:none}
+.trilho{position:relative;height:46px}
+.trilho svg{position:absolute;left:14px;top:2px;width:calc(100% - 28px);height:42px;overflow:visible;pointer-events:none}
+.trilho input{position:absolute;inset:0;width:100%;height:46px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:ew-resize;touch-action:none;outline:none}
+.trilho input::-webkit-slider-runnable-track{height:46px;background:none}
+.trilho input::-moz-range-track{height:46px;background:none}
+.trilho input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:46px;border:0;background:radial-gradient(circle at 50% 50%,#fff 0 8px,#0b1622 8px 9.5px,transparent 9.5px),linear-gradient(90deg,transparent 12.5px,#fff 12.5px 15.5px,transparent 15.5px)}
+.trilho input::-moz-range-thumb{width:28px;height:46px;border:0;border-radius:0;background:radial-gradient(circle at 50% 50%,#fff 0 8px,#0b1622 8px 9.5px,transparent 9.5px),linear-gradient(90deg,transparent 12.5px,#fff 12.5px 15.5px,transparent 15.5px)}
+.trilho input:focus-visible{outline:2px solid var(--ouro);border-radius:8px}
+.dias{position:relative;height:14px;margin:0 14px;font-size:10.5px;color:var(--suave)}
+.dias span{position:absolute;white-space:nowrap}
 .parado{display:none;margin-top:6px;padding:7px 10px;border-radius:10px;background:#5a3d0c;color:#ffe2a8;font-size:13px}
 .folha{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--painel);border-top:1px solid var(--borda);border-radius:16px 16px 0 0;
   padding:8px 8px calc(8px + var(--sb));max-height:58vh;display:flex;flex-direction:column}
@@ -80,6 +98,11 @@ button{font:inherit;color:inherit}
 </div>
 <div class="zoom" id="zoomb"><button id="zMais" aria-label="Aproximar">+</button><button id="zMenos" aria-label="Afastar">−</button><button id="zTudo" aria-label="Estado inteiro">⤢</button></div>
 <div class="folha" id="folha">
+  <div class="tempo" id="tempo">
+    <div class="cab"><span id="tempoTxt"></span><button id="tempoVolta" hidden>Voltar para agora</button></div>
+    <div class="trilho"><svg id="tempoSvg" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="tempoBarra" min="0" max="1" step="1" value="1" aria-label="Hora mostrada no mapa"></div>
+    <div class="dias" id="tempoDias"></div>
+  </div>
   <div class="stats" id="stats"></div>
   <div class="corpo" id="corpo"></div>
 </div>
@@ -89,10 +112,10 @@ button{font:inherit;color:inherit}
 <script>performance.mark('lib0')</script>
 <script src="lib/maplibre-gl.js?v=8d00c7860a"></script>
 <script>performance.mark('lib1')</script>
-<script src="js/ajuda.js?v=a2db087ed6"></script>
+<script src="js/ajuda.js?v=2eb6c85f4c"></script>
 <script>
 Promise.all([fetch('dados/mapa.json?v=6efac0bd50').then(r => r.json()), fetch('dados/agora.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json())])
-  .then(([d, a]) => { window.__D = d; window.__A = a; const s = document.createElement('script'); s.src = 'js/mapa.js?v=54c3c9ba36'; document.body.appendChild(s); });
+  .then(([d, a]) => { window.__D = d; window.__A = a; const s = document.createElement('script'); s.src = 'js/mapa.js?v=99f5a248d6'; document.body.appendChild(s); });
 </script>
 </body>
 </html>
