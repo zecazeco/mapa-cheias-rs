@@ -35,7 +35,7 @@ ${it('#3a4652', '<b>Sem dado</b>: nenhum rio com régua passa por ali.')}
 <p>Tocar numa área aproxima o mapa naquele ponto. A busca leva direto à cidade.</p>
 
 <h3>De perto: a água em blocos de 60 m</h3>
-${it('#4d9be0', '<b>Normal</b>: rio no leito.')}
+${it('#4d9be0', '<b>Normal</b>: rio no leito. Nos canais do Delta e no Guaíba o azul é fixo: ali é sempre água.')}
 ${it('#d63a2f', '<b>Alagado</b>: água fora do leito, mesmo descontando a margem de erro.')}
 ${it('#e8c547', '<b>Incerteza</b>: pode alagar ou não, conforme a margem de erro.')}
 <p>O <b>leito</b> é a calha do rio: os blocos por onde passa a linha do rio ou a água permanente dele, vista por satélite. Fora

@@ -1,5 +1,11 @@
 const D = window.__D || JSON.parse(document.getElementById('dados').textContent);
-function acertarCotas(rr) { for (const r of rr) if (r.nc > 0 && r.ct && !r.certa) {
+function cotasCais(r) {
+  if (r.c !== '87450004' || r.certa || !/ m \(Imbituba/.test(r.ct || '')) return;
+  const v = r.leit !== null ? r.leit : r.niv === null ? null : r.niv + 0.34;
+  r.ct = r.ct.replace(' m (Imbituba', ' m (régua'); if (v === null) return;
+  r.nc = v >= 3 ? 3 : v >= 2.55 ? 2 : 0; r.certa = 1;
+}
+function acertarCotas(rr) { rr.forEach(cotasCais); for (const r of rr) if (r.nc > 0 && r.ct && !r.certa) {
   const l = [...r.ct.split(' m (')[0].matchAll(/(atenção|alerta|inundação) [\d,]+/g)].map(m => ['', 'atenção', 'alerta', 'inundação'].indexOf(m[1])); r.nc = l[r.nc - 1] || r.nc; r.certa = 1; } }
 function guardarRodada(A) { acertarCotas(A.reguas); const k = A.teste || 'agora';
   D.teste = A.teste; D.calculado = A.calculado; D.ana = A.ana; D.momentos = { [k]: A.carimbo }; D.reguas = { [k]: A.reguas };
@@ -41,7 +47,12 @@ textoMargem();
 const COR_MANCHA = ['match', ['get', 'c'], 1, PERTO[0][0], 2, PERTO[1][0], PERTO[2][0]];
 const GJ_MASC = fc([{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-179, -85], [179, -85], [179, 85], [-179, 85], [-179, -85]], ...D.contorno.map(anel)] } }]);
 const GJ_CONT = fc(D.contorno.map(c => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: anel(c) } })));
-const GJ_RIOS = fc(D.rios.filter(r => r.p.length > 1).map(r => ({ type: 'Feature', properties: { w: Math.max(0.35, Math.min(3, Math.log10(r.a) - 2.6)) }, geometry: { type: 'LineString', coordinates: r.p } })));
+function ateLago(r) {
+  if (!D.lago || r.n !== 'Delta: Jacuí') return r.p;
+  const d = r.p.map(q => Math.hypot(q[0] - D.lago[0], q[1] - D.lago[1])); return r.p.slice(0, d.indexOf(Math.min(...d)) + 1);
+}
+const GJ_RIOS = fc(D.rios.filter(r => r.p.length > 1).map(r => ({ type: 'Feature', properties: { w: Math.max(0.35, Math.min(3, Math.log10(r.a) - 2.6)) }, geometry: { type: 'LineString', coordinates: ateLago(r) } }))
+  .concat((D.canais || []).map(p => ({ type: 'Feature', properties: { w: 1.1 }, geometry: { type: 'LineString', coordinates: p } }))));
 function corRegua(r) { if (r.niv === null) return '#6b7785'; return COTA[(r.nc ?? -1) + 1][1]; }
 const gjReguas = () => fc(D.reguas[mom].map(r => ({ type: 'Feature', properties: { cor: corRegua(r) }, geometry: { type: 'Point', coordinates: [r.lon, r.lat] } })));
 const GJ_REG = gjReguas();
@@ -77,6 +88,7 @@ const map = new maplibregl.Map({
       mancha: { type: 'geojson', data: MANCHA ? MANCHA.mancha : fc([]), tolerance: 0.2 },
       hl: { type: 'geojson', data: fc([]) },
       rios: { type: 'geojson', data: GJ_RIOS },
+      agua: { type: 'geojson', data: D.agua ? { type: 'Feature', properties: {}, geometry: D.agua } : fc([]), tolerance: 0.2 },
       cont: { type: 'geojson', data: GJ_CONT },
       reg: { type: 'geojson', data: GJ_REG } },
     layers: [
@@ -88,6 +100,7 @@ const map = new maplibregl.Map({
       { id: 'hex-grade', type: 'fill', source: 'hex', minzoom: 6.5, maxzoom: Z_DET, filter: ['==', ['get', 'dado'], 1], paint: { 'fill-color': 'rgba(0,0,0,0)', 'fill-outline-color': 'rgba(8,16,24,.5)' } },
       { id: 'hex-ouro', type: 'line', source: 'hex', minzoom: 6.2, maxzoom: Z_DET, filter: ['==', ['get', 'dado'], 1], paint: { 'line-color': 'rgba(216,178,90,.55)', 'line-width': 1 } },
       { id: 'hex-contorno', type: 'line', source: 'hex', minzoom: Z_DET, filter: ['==', ['get', 'dado'], 1], paint: { 'line-color': 'rgba(235,240,245,.35)', 'line-width': 1 } },
+      { id: 'agua', type: 'fill', source: 'agua', paint: { 'fill-color': PERTO[0][0], 'fill-opacity': ['step', ['zoom'], 0.92, Z_DET, 0.65], 'fill-antialias': false } },
       { id: 'mancha', type: 'fill', source: 'mancha', minzoom: Z_DET, paint: { 'fill-color': COR_MANCHA, 'fill-opacity': ['match', ['get', 'c'], 3, 0.55, 0.65] } },
       { id: 'rios', type: 'line', source: 'rios', layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': '#4d9be0', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 5, ['*', 0.6, ['get', 'w']], 8, ['*', 1.4, ['get', 'w']], 12, ['*', 4, ['get', 'w']]] } },

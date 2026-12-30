@@ -40,6 +40,9 @@ ou da literatura, e nada é ajustado só para "fechar" com uma cheia conhecida. 
 | Vermelho (**Alagado**) | água fora do leito, mesmo descontando a margem de erro |
 | Amarelo (**Incerteza**) | pode alagar ou não, conforme a margem de erro |
 
+O azul dos canais do Delta e do Guaíba é fixo, em todo zoom: ali é sempre água e o modelo não calcula alagamento. O que alaga em
+volta vem do modelo.
+
 **Réguas:** de longe aparecem só os pontos; aproximando, cada régua ganha uma caixa com a leitura em metros, todas juntas e sempre
 no mesmo lugar. "≈" quer dizer que a régua parou e o nível foi estimado pelas vizinhas; "–", que está sem leitura; ⚠ marca uma
 leitura que pede conferência (salto que o rio não faz, valor parado há horas com o rio alto, nível fora de tudo o que a régua já
